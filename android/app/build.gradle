@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.asinat.ultimate'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.asinat.ultimate'
+        minSdk 23
+        targetSdk 35
+        versionCode 10
+        versionName '10.0'
+    }
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: asinat-ultimate-free
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATA_DIR
+        value: /tmp/asinat-data
+      - key: MATCH_DURATION_MS
+        value: 300000

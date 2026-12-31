@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>مغامرات أسينات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap');
+
+:root{
+  --purple-deep:#3B1E6D;
+  --purple:#5B2E9E;
+  --purple-mid:#7B4FC9;
+  --violet-soft:#B08CE8;
+  --pink:#FF6FA5;
+  --pink-deep:#E84C88;
+  --gold:#FFC93C;
+  --gold-deep:#E8A317;
+  --mint:#3ED9A0;
+  --mint-deep:#22B686;
+  --sky:#5FCBEA;
+  --cream:#FFF8EC;
+  --ink:#3B1E6D;
+  --r-lg:26px;
+  --r-md:18px;
+  --r-sm:13px;
+  --shadow:0 10px 24px rgba(30,10,60,.35);
+  --shadow-soft:0 6px 14px rgba(30,10,60,.22);
+  --font:'Baloo 2','Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:var(--font);
+  background:linear-gradient(160deg,var(--purple-mid),var(--purple) 55%,var(--purple-deep));
+  color:var(--cream); overflow:hidden;
+}
+#app{position:relative; width:100vw; height:100vh; overflow:hidden; display:flex; flex-direction:column;}
+.screen{flex:1; display:flex; flex-direction:column; padding:14px 16px; overflow-y:auto; position:relative; animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0; transform:scale(.97);} to{opacity:1; transform:scale(1);}}
+button{font-family:inherit; border:none; cursor:pointer;}
+
+.cloud{position:absolute; background:rgba(255,255,255,.08); border-radius:50%; filter:blur(1px);}
+.spark{position:absolute; border-radius:50%; background:#fff; opacity:.5; animation:tw 3s ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.75}}
+
+.btn{font-size:19px; font-weight:800; color:var(--ink); background:var(--gold); border-radius:999px; padding:14px 30px; box-shadow:0 6px 0 var(--gold-deep), var(--shadow-soft); transition:transform .08s;}
+.btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--gold-deep);}
+.btn.pink{background:var(--pink); color:#fff; box-shadow:0 6px 0 var(--pink-deep), var(--shadow-soft);}
+.btn.mint{background:var(--mint); color:#0b3d2e; box-shadow:0 6px 0 var(--mint-deep), var(--shadow-soft);}
+.btn.ghost{background:rgba(255,255,255,.16); color:var(--cream); box-shadow:var(--shadow-soft);}
+.btn.small{padding:9px 18px; font-size:14px;}
+.icon-btn{width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; font-size:19px; box-shadow:var(--shadow-soft);}
+.icon-btn:active{background:rgba(255,255,255,.3);}
+
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+.pill{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.18); border-radius:999px; padding:7px 14px; font-weight:800; font-size:15px;}
+.center-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+.top-col{flex:1; display:flex; flex-direction:column; align-items:center; padding-top:6px;}
+
+/* ---- home ---- */
+.crown-row{font-size:26px; margin-bottom:-6px;}
+.brand-card{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04)); border-radius:var(--r-lg); padding:16px 20px; box-shadow:var(--shadow); width:100%; max-width:480px;}
+h1.title{font-size:27px; font-weight:800; margin:2px 0 0; color:var(--cream);}
+.title .accent{color:var(--gold);}
+p.subtitle{font-size:14px; opacity:.85; margin:4px 0 12px;}
+.avatar-wrap{display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:12px 16px; text-align:start;}
+.avatar-wrap .msg{font-weight:800; font-size:15px;}
+.aseenat-photo{width:76px;height:76px;object-fit:cover;object-position:center 30%;border-radius:22px;border:3px solid rgba(255,255,255,.85);box-shadow:0 5px 14px rgba(0,0,0,.22);flex:0 0 auto;}
+.aseenat-photo.large{width:96px;height:96px;border-radius:28px;}
+.companion-card .aseenat-photo{width:92px;height:92px;border-radius:25px;}
+.lang-row{display:flex; gap:10px; margin-top:14px; justify-content:center;}
+.lang-btn{flex:1; max-width:140px; background:rgba(255,255,255,.12); border-radius:999px; padding:9px 0; font-weight:800; font-size:14px; color:var(--cream);}
+.lang-btn.active{background:var(--mint); color:#0b3d2e; box-shadow:0 4px 0 var(--mint-deep);}
+.quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; width:100%; max-width:480px; margin-top:14px;}
+.quick-item{background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:12px 4px; text-align:center; font-size:12px; font-weight:700; box-shadow:var(--shadow-soft);}
+.quick-item .qe{font-size:26px; display:block; margin-bottom:4px;}
+
+/* ---- bottom nav ---- */
+.bottom-nav{display:flex; justify-content:space-around; align-items:center; background:rgba(20,8,45,.55); backdrop-filter:blur(6px); padding:8px 4px; border-top:1px solid rgba(255,255,255,.1);}
+.nav-item{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:700; color:rgba(255,255,255,.65); padding:4px 6px; border-radius:10px;}
+.nav-item.active{color:var(--gold);}
+.nav-item .ne{font-size:19px;}
+
+/* ---- world grid / map ---- */
+.world-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; max-width:520px; margin:8px auto 0;}
+.world-card{border-radius:var(--r-lg); padding:14px 8px 12px; text-align:center; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:5px; position:relative;}
+.world-card .emoji{font-size:38px;}
+.world-card .wtitle{font-weight:800; font-size:15px;}
+.world-card .wprog{font-size:12px; font-weight:700; opacity:.9;}
+.world-card.locked{filter:grayscale(.7) brightness(.6);}
+.progress-ring-bg{width:100%; height:6px; background:rgba(0,0,0,.18); border-radius:6px; overflow:hidden; margin-top:2px;}
+.progress-ring-fill{height:100%; background:var(--cream); border-radius:6px;}
+.w1{background:linear-gradient(160deg,var(--pink),var(--pink-deep));}
+.w2{background:linear-gradient(160deg,var(--sky),#2f9fc4);}
+.w3{background:linear-gradient(160deg,var(--gold),var(--gold-deep)); color:var(--ink);}
+.w4{background:linear-gradient(160deg,var(--mint),var(--mint-deep)); color:#0b3d2e;}
+
+.path-map{width:100%; max-width:520px; margin:6px auto; position:relative; display:flex; flex-direction:column; gap:26px; padding:10px 0 26px;}
+.path-row{display:flex; align-items:center; gap:0; position:relative;}
+.path-row.rev{flex-direction:row-reverse;}
+.island{width:104px; height:104px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:var(--shadow); flex-shrink:0; position:relative; font-weight:800;}
+.island .inum{width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.9); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:16px; position:absolute; top:-8px;}
+.island .ititle{font-size:12px; padding:0 8px; text-align:center; margin-top:4px;}
+.island .istars{font-size:11px;}
+.island.locked{filter:grayscale(1) brightness(.55);}
+.island.locked::after{content:'🔒'; position:absolute; font-size:22px;}
+.connector{flex:1; height:6px; background:repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 10px, transparent 10px 18px); margin:0 -6px;}
+
+/* ---- level list ---- */
+.level-list{display:flex; flex-direction:column; gap:10px; width:100%; max-width:440px; margin:0 auto; padding-bottom:14px;}
+.level-node{display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:11px 14px; box-shadow:var(--shadow-soft);}
+.level-node.locked{opacity:.45;}
+.level-num{width:42px; height:42px; border-radius:50%; background:var(--cream); color:var(--ink); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0;}
+.level-info{flex:1; text-align:start;}
+.level-info .lt{font-weight:700; font-size:15px;}
+.level-stars{font-size:14px;}
+
+/* ---- quiz ---- */
+.quiz-card{background:rgba(255,255,255,.1); border-radius:var(--r-lg); padding:20px; width:100%; max-width:460px; margin:0 auto; text-align:center; box-shadow:var(--shadow);}
+.objects-row{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:340px; margin:12px auto; font-size:32px;}
+.math-line{font-size:32px; font-weight:800; margin:10px 0;}
+.options-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:16px;}
+.opt-btn{background:var(--cream); color:var(--ink); border-radius:var(--r-md); padding:16px 6px; font-size:28px; font-weight:800; box-shadow:0 5px 0 #d8cfba;}
+.opt-btn:active{transform:translateY(3px); box-shadow:0 2px 0 #d8cfba;}
+.opt-btn.correct{background:var(--mint); box-shadow:0 5px 0 var(--mint-deep); color:#0b3d2e;}
+.opt-btn.wrong{background:var(--pink); box-shadow:0 5px 0 var(--pink-deep); color:#fff;}
+.opt-btn:disabled{pointer-events:none;}
+.progress-bar-top{height:9px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; width:100%; max-width:460px; margin:2px auto 0;}
+.progress-bar-top-fill{height:100%; background:var(--gold); transition:width .3s;}
+.feedback-msg{margin-top:14px; font-weight:800; font-size:17px; min-height:24px;}
+
+/* ---- matching game ---- */
+.match-wrap{display:flex; gap:22px; justify-content:center; margin-top:10px;}
+.match-col{display:flex; flex-direction:column; gap:12px;}
+.match-btn{width:88px; height:64px; border-radius:var(--r-md); background:var(--cream); color:var(--ink); font-size:26px; font-weight:800; box-shadow:0 5px 0 #d8cfba; display:flex; align-items:center; justify-content:center;}
+.match-btn.picked{outline:3px solid var(--gold); transform:scale(1.05);}
+.match-btn.done{background:var(--mint); color:#0b3d2e; box-shadow:0 5px 0 var(--mint-deep); opacity:.85;}
+.match-btn:disabled{pointer-events:none;}
+
+/* ---- reward ---- */
+.chest{font-size:84px; animation:chestPop .6s ease;}
+@keyframes chestPop{0%{transform:scale(.3) rotate(-10deg); opacity:0;}60%{transform:scale(1.15) rotate(4deg);}100%{transform:scale(1) rotate(0);opacity:1;}}
+.confetti{position:absolute; top:-10px; width:9px; height:13px; border-radius:2px; animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(400deg); opacity:.2;}}
+.reward-stat{font-size:20px; font-weight:800; margin:3px 0;}
+
+/* ---- badges ---- */
+.badge-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:420px; margin:8px auto;}
+.badge{background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:10px 4px; text-align:center; font-size:12px; font-weight:700;}
+.badge .bicon{font-size:30px; display:block; margin-bottom:4px;}
+.badge.locked{opacity:.35; filter:grayscale(1);}
+
+/* ---- milestones / treasure ---- */
+.milestone{display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:12px 14px; width:100%; max-width:440px; margin:8px auto; box-shadow:var(--shadow-soft);}
+.milestone .micon{font-size:30px;}
+.milestone .minfo{flex:1; text-align:start; font-weight:700; font-size:14px;}
+.milestone .mbar{height:8px; background:rgba(0,0,0,.2); border-radius:6px; overflow:hidden; margin-top:5px;}
+.milestone .mbar-fill{height:100%; background:var(--gold);}
+
+/* ---- companions ---- */
+.companion-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; max-width:440px; margin:10px auto;}
+.companion-card{background:rgba(255,255,255,.1); border-radius:var(--r-lg); padding:14px; text-align:center; box-shadow:var(--shadow-soft); position:relative;}
+.companion-card.active{outline:3px solid var(--gold);}
+.companion-card .ce{font-size:48px;}
+.companion-card .cn{font-weight:800; margin:4px 0;}
+.companion-card .cost{font-size:13px; font-weight:700; opacity:.85;}
+
+/* ---- parent ---- */
+.parent-card{background:rgba(255,255,255,.1); border-radius:var(--r-md); padding:16px; width:100%; max-width:460px; margin:0 auto 12px;}
+.stat-row{display:flex; justify-content:space-between; font-weight:700; margin:6px 0;}
+.bar-track{height:9px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden;}
+.bar-fill{height:100%; border-radius:6px;}
+.level-badge{width:70px; height:70px; border-radius:50%; background:linear-gradient(150deg,var(--gold),var(--gold-deep)); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:22px; box-shadow:var(--shadow-soft); margin:0 auto 4px;}
+.stat-grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;}
+.stat-box{background:rgba(255,255,255,.08); border-radius:var(--r-sm); padding:10px; text-align:center;}
+.stat-box .sv{font-size:19px; font-weight:800;}
+.stat-box .sl{font-size:11px; opacity:.85;}
+.gate-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; max-width:250px; margin:14px auto;}
+.gate-pad button{background:rgba(255,255,255,.15); color:var(--cream); font-size:22px; font-weight:800; border-radius:var(--r-sm); padding:15px 0;}
+.gate-display{font-size:30px; font-weight:800; background:rgba(255,255,255,.1); border-radius:var(--r-sm); padding:9px; min-height:48px; max-width:250px; margin:0 auto;}
+input[type=text]{font-family:inherit; font-size:16px; padding:9px 12px; border-radius:var(--r-sm); border:none; width:100%;}
+.toggle-row{display:flex; align-items:center; justify-content:space-between; margin:9px 0; font-weight:700;}
+.switch{width:50px; height:28px; border-radius:20px; background:rgba(255,255,255,.2); position:relative;}
+.switch.on{background:var(--mint);}
+.switch::after{content:''; position:absolute; top:3px; inset-inline-start:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:.2s;}
+.switch.on::after{inset-inline-start:25px;}
+.shake{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.quick-grid{grid-template-columns:repeat(5,1fr) !important; max-width:560px !important;}
+.power-chip{display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.12); border-radius:var(--r-md); padding:10px 14px; font-weight:800; font-size:15px; box-shadow:var(--shadow-soft); border:3px solid transparent;}
+.power-chip.sel{border-color:var(--gold); background:rgba(255,201,60,.22);}
+.power-chip .pe{font-size:26px;}
+.chest-btn{font-size:90px; background:none; animation:bob 1.6s ease-in-out infinite;}
+.hud-hearts{letter-spacing:2px;}
+::-webkit-scrollbar{width:0; height:0;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ---------- Helpers ---------- */
+const $ = sel => document.querySelector(sel);
+function shuffle(a){a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function range(a,b){const r=[]; for(let i=a;i<=b;i++) r.push(i); return r;}
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function chunk(arr,size){const r=[]; for(let i=0;i<arr.length;i+=size) r.push(arr.slice(i,i+size)); return r;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+/* ---------- Content data (letter -> word + emoji) ---------- */
+const ARABIC_LETTERS = [
+  {ch:'ا',name:'ألف',word:'أسد',emoji:'🦁'},{ch:'ب',name:'باء',word:'بطة',emoji:'🦆'},
+  {ch:'ت',name:'تاء',word:'تفاحة',emoji:'🍎'},{ch:'ث',name:'ثاء',word:'ثعلب',emoji:'🦊'},
+  {ch:'ج',name:'جيم',word:'جمل',emoji:'🐫'},{ch:'ح',name:'حاء',word:'حصان',emoji:'🐴'},
+  {ch:'خ',name:'خاء',word:'خروف',emoji:'🐑'},{ch:'د',name:'دال',word:'دب',emoji:'🐻'},
+  {ch:'ذ',name:'ذال',word:'ذئب',emoji:'🐺'},{ch:'ر',name:'راء',word:'رجل',emoji:'🧍'},
+  {ch:'ز',name:'زاي',word:'زرافة',emoji:'🦒'},{ch:'س',name:'سين',word:'سمكة',emoji:'🐟'},
+  {ch:'ش',name:'شين',word:'شمس',emoji:'☀️'},{ch:'ص',name:'صاد',word:'صقر',emoji:'🦅'},
+  {ch:'ض',name:'ضاد',word:'ضفدع',emoji:'🐸'},{ch:'ط',name:'طاء',word:'طائرة',emoji:'✈️'},
+  {ch:'ظ',name:'ظاء',word:'ظرف',emoji:'✉️'},{ch:'ع',name:'عين',word:'عصفور',emoji:'🐦'},
+  {ch:'غ',name:'غين',word:'غزال',emoji:'🦌'},{ch:'ف',name:'فاء',word:'فيل',emoji:'🐘'},
+  {ch:'ق',name:'قاف',word:'قطة',emoji:'🐱'},{ch:'ك',name:'كاف',word:'كلب',emoji:'🐶'},
+  {ch:'ل',name:'لام',word:'ليمون',emoji:'🍋'},{ch:'م',name:'ميم',word:'موز',emoji:'🍌'},
+  {ch:'ن',name:'نون',word:'نجمة',emoji:'⭐'},{ch:'ه',name:'هاء',word:'هدية',emoji:'🎁'},
+  {ch:'و',name:'واو',word:'وردة',emoji:'🌹'},{ch:'ي',name:'ياء',word:'يد',emoji:'✋'}
+];
+const ENGLISH_LETTERS = [
+  {ch:'A',name:'A',word:'Apple',emoji:'🍎'},{ch:'B',name:'B',word:'Ball',emoji:'⚽'},
+  {ch:'C',name:'C',word:'Cat',emoji:'🐱'},{ch:'D',name:'D',word:'Dog',emoji:'🐶'},
+  {ch:'E',name:'E',word:'Egg',emoji:'🥚'},{ch:'F',name:'F',word:'Fish',emoji:'🐟'},
+  {ch:'G',name:'G',word:'Grapes',emoji:'🍇'},{ch:'H',name:'H',word:'House',emoji:'🏠'},
+  {ch:'I',name:'I',word:'Ice cream',emoji:'🍦'},{ch:'J',name:'J',word:'Juice',emoji:'🧃'},
+  {ch:'K',name:'K',word:'Key',emoji:'🔑'},{ch:'L',name:'L',word:'Lion',emoji:'🦁'},
+  {ch:'M',name:'M',word:'Moon',emoji:'🌙'},{ch:'N',name:'N',word:'Nose',emoji:'👃'},
+  {ch:'O',name:'O',word:'Orange',emoji:'🍊'},{ch:'P',name:'P',word:'Pig',emoji:'🐷'},
+  {ch:'Q',name:'Q',word:'Queen',emoji:'👑'},{ch:'R',name:'R',word:'Rainbow',emoji:'🌈'},
+  {ch:'S',name:'S',word:'Sun',emoji:'☀️'},{ch:'T',name:'T',word:'Tiger',emoji:'🐯'},
+  {ch:'U',name:'U',word:'Umbrella',emoji:'☂️'},{ch:'V',name:'V',word:'Violin',emoji:'🎻'},
+  {ch:'W',name:'W',word:'Watermelon',emoji:'🍉'},{ch:'X',name:'X',word:'Box',emoji:'📦'},
+  {ch:'Y',name:'Y',word:'Yo-yo',emoji:'🪀'},{ch:'Z',name:'Z',word:'Zebra',emoji:'🦓'}
+];
+
+const STR = {
+  ar:{
+    appTitle:'مغامرات', appTitle2:'أسينات', tagline:'الحروف والأرقام',
+    welcomeMsg:name=>`مرحباً ${name}، جاهزة لمغامرة جديدة؟`,
+    play:'لنبدأ ▶', chooseLang:'اختر اللغة',
+    worlds:{arL:'غابة الحروف', enL:'كوكب English', num:'جزيرة الأرقام', math:'قلعة التحديات'},
+    quick:{box:'الصندوق', ach:'إنجازاتي', map:'خريطة المراحل', chars:'شخصيات'},
+    nav:{home:'الرئيسية', map:'المراحل', games:'الألعاب', prizes:'الجوائز', ach:'إنجازاتي', parent:'ولي الأمر', settings:'الإعدادات'},
+    levelWord:'المرحلة', locked:'مغلقة', back:'رجوع',
+    listenAgain:'استمعي', matchIt:'اربطي الحرف بالصورة الصحيحة',
+    howMany:'كم العدد في الصورة؟', solveIt:'كم الناتج؟',
+    tryAgain:'حاولي مرة أخرى يا بطلة!', 
+    levelDone:'مبروك يا أسينات!', continueBtn:'متابعة', backMap:'العودة للخريطة',
+    newBadge:'🏆 إنجاز جديد!', achievements:'إنجازاتي', parentArea:'ولي الأمر',
+    parentGate:'منطقة الأهل — حلّي المسألة للدخول', wrongGate:'إجابة غير صحيحة',
+    dashboard:'تقدّم أسينات', totalStars:'إجمالي النجوم', totalCoins:'العملات',
+    levelsDone:'المراحل المكتملة', gamesPlayed:'الألعاب المنجزة', totalTime:'الوقت الكلي',
+    currentLevel:'المستوى الحالي', detailedReport:'تقرير مفصل', avgStars:'متوسط النجوم لكل مرحلة',
+    childName:'اسم الطفلة', sound:'الصوت', language:'اللغة',
+    resetProgress:'إعادة تعيين التقدم', resetConfirm:'هل تريدين حذف كل التقدم؟ لا يمكن التراجع.',
+    save:'حفظ', exitParent:'خروج', settingsTitle:'الإعدادات السريعة',
+    noAds:'بدون إعلانات • تعمل بدون إنترنت', locked_lvl:'أكملي المرحلة السابقة أولاً',
+    world_locked:'أكملي مراحل الأرقام أولاً لفتح هذا العالم',
+    prizeBox:'صندوق الجوائز', openBox:'افتح صندوقك', claimed:'تم الفتح',
+    companions:'شخصياتي', selected:'المختارة', select:'اختيار', buy:'شراء',
+    notEnoughCoins:'لا يوجد عملات كافية'
+  },
+  en:{
+    appTitle:"Aseenat's", appTitle2:'Adventures', tagline:'Letters & Numbers',
+    welcomeMsg:name=>`Hi ${name}, ready for a new adventure?`,
+    play:'Start ▶', chooseLang:'Choose language',
+    worlds:{arL:'Letter Forest', enL:'Planet English', num:'Number Island', math:'Challenge Castle'},
+    quick:{box:'Prize Box', ach:'Achievements', map:'Adventure Map', chars:'Characters'},
+    nav:{home:'Home', map:'Levels', games:'Games', prizes:'Prizes', ach:'Achieve', parent:'Parents', settings:'Settings'},
+    levelWord:'Level', locked:'Locked', back:'Back',
+    listenAgain:'Listen', matchIt:'Match the letter to the right picture',
+    howMany:'How many in the picture?', solveIt:"What's the answer?",
+    tryAgain:'Try again, champ!',
+    levelDone:'Congrats, Aseenat!', continueBtn:'Continue', backMap:'Back to Map',
+    newBadge:'🏆 New Achievement!', achievements:'My Achievements', parentArea:'Parents',
+    parentGate:'Parents area — solve to enter', wrongGate:'Wrong answer',
+    dashboard:"Aseenat's Progress", totalStars:'Total Stars', totalCoins:'Coins',
+    levelsDone:'Levels completed', gamesPlayed:'Games played', totalTime:'Total time',
+    currentLevel:'Current level', detailedReport:'Detailed report', avgStars:'Avg stars per level',
+    childName:"Child's name", sound:'Sound', language:'Language',
+    resetProgress:'Reset progress', resetConfirm:'Delete all progress? This cannot be undone.',
+    save:'Save', exitParent:'Exit', settingsTitle:'Quick Settings',
+    noAds:'No ads • Works offline', locked_lvl:'Finish the previous level first',
+    world_locked:'Finish some Number Island levels to unlock this world',
+    prizeBox:'Prize Box', openBox:'Open your box', claimed:'Opened',
+    companions:'My Characters', selected:'Selected', select:'Select', buy:'Buy',
+    notEnoughCoins:'Not enough coins'
+  }
+};
+const PRAISE = {
+  ar:['شطورة يا {n}!','بطلة يا {n}!','ممتازة يا {n}!','رائعة يا {n}!','أحسنتِ يا {n}!','عاشت يا {n}!'],
+  en:['Great job, {n}!',"You're a star, {n}!",'Amazing, {n}!','Well done, {n}!','Fantastic, {n}!']
+};
+const MILESTONES = [5,10,20,35,50,75,100];
+const COMPANIONS = [
+  {id:'aseenat', emoji:'👧', name:{ar:'أسينات',en:'Aseenat'}, cost:0},
+  {id:'panda', emoji:'🐼', name:{ar:'باندي',en:'Pandy'}, cost:50},
+  {id:'bunny', emoji:'🐰', name:{ar:'لولي',en:'Lolly'}, cost:80},
+  {id:'fox', emoji:'🦊', name:{ar:'فوكسي',en:'Foxy'}, cost:120},
+  {id:'cat', emoji:'🐱', name:{ar:'نونو',en:'Nono'}, cost:150},
+  {id:'unicorn', emoji:'🦄', name:{ar:'يونيكا',en:'Unica'}, cost:220}
+];
+
+/* ---------- Worlds/Levels ---------- */
+function buildWorlds(){
+  const arGroups = chunk(ARABIC_LETTERS,4).map((g,i)=>({id:'arL'+i, kind:'match', letters:g, langCode:'ar'}));
+  const enGroups = chunk(ENGLISH_LETTERS,4).map((g,i)=>({id:'enL'+i, kind:'match', letters:g, langCode:'en'}));
+  const numGroups = chunk(range(1,20),5).map((g,i)=>({id:'num'+i, kind:'count', nums:g}));
+  const mathLevels = [
+    {id:'m0', kind:'math', op:'+', max:5, count:5},
+    {id:'m1', kind:'math', op:'+', max:10, count:5},
+    {id:'m2', kind:'math', op:'-', max:5, count:5},
+    {id:'m3', kind:'math', op:'-', max:10, count:5},
+    {id:'m4', kind:'math', op:'mix', max:10, count:6},
+    {id:'m5', kind:'math', op:'mix', max:10, count:8}
+  ];
+  return [
+    {id:'w-arL', key:'arL', emoji:'🌳', cls:'w1', levels:arGroups},
+    {id:'w-enL', key:'enL', emoji:'🔤', cls:'w2', levels:enGroups},
+    {id:'w-num', key:'num', emoji:'🔢', cls:'w3', levels:numGroups},
+    {id:'w-math', key:'math', emoji:'🏰', cls:'w4', levels:mathLevels, requires:'w-num', requiresCount:2}
+  ];
+}
+const WORLDS = buildWorlds();
+
+/* ---------- Progress / persistence ---------- */
+function defaultProgress(){
+  return {stars:0, coins:0, lang:'ar', soundOn:true, childName:'أسينات', completed:{}, badges:[],
+           claimedMilestones:[], companions:['aseenat'], activeCompanion:'aseenat', gamesPlayed:0, totalMinutes:0,
+           familyKey:'', serverUrl:'', cloudOn:false, updatedAt:0, sg:defaultSG()};
+}
+function defaultSG(){
+  return {best:{}, inv:{heart:0,magnet:0,slow:0,shield:0}, skins:['basket'], skin:'basket'};
+}
+let progress = defaultProgress();
+let sessionStart = Date.now();
+
+/* ---------- Storage (works in Claude preview AND in Android WebView) ---------- */
+const Store = {
+  async get(k){
+    try{ if(window.storage){ const r = await window.storage.get(k,false); if(r && r.value) return r.value; } }catch(e){}
+    try{ return localStorage.getItem(k); }catch(e){ return null; }
+  },
+  async set(k,v){
+    try{ if(window.storage){ await window.storage.set(k,v,false); return; } }catch(e){}
+    try{ localStorage.setItem(k,v); }catch(e){}
+  }
+};
+
+const CLOUD_STR = {
+  ar:{cloud:'المزامنة عبر الإنترنت', serverUrl:'عنوان السيرفر', familyKey:'مفتاح العائلة (نفسه على كل الأجهزة)',
+      syncNow:'مزامنة الآن', checkContent:'تحديث المحتوى', off:'المزامنة متوقفة', synced:'آخر مزامنة:',
+      syncError:'تعذّرت المزامنة', syncing:'جارٍ المزامنة...', waiting:'بانتظار الاتصال بالإنترنت',
+      contentUpdated:'تم تحديث المحتوى ✓', contentSame:'المحتوى محدّث', contentErr:'تعذّر جلب المحتوى', needUrl:'أدخل عنوان السيرفر أولاً'},
+  en:{cloud:'Online sync', serverUrl:'Server address', familyKey:'Family key (same on all devices)',
+      syncNow:'Sync now', checkContent:'Update content', off:'Sync is off', synced:'Last sync:',
+      syncError:'Sync failed', syncing:'Syncing...', waiting:'Waiting for internet',
+      contentUpdated:'Content updated ✓', contentSame:'Content is up to date', contentErr:'Could not fetch content', needUrl:'Enter the server address first'}
+};
+function C(){ return CLOUD_STR[progress.lang]; }
+
+/*MERGE_START*/
+function mergeProgress(local, remote){
+  const newer = (remote.updatedAt||0) > (local.updatedAt||0);
+  const m = Object.assign({}, local);
+  if(newer){ ['coins','childName','lang','soundOn','activeCompanion'].forEach(k=>{ if(remote[k]!==undefined) m[k]=remote[k]; }); }
+  const completed = Object.assign({}, local.completed);
+  Object.keys(remote.completed||{}).forEach(k=>{ completed[k] = Math.max(completed[k]||0, remote.completed[k]||0); });
+  m.completed = completed;
+  m.stars = Object.values(completed).reduce((a,b)=>a+b,0);
+  const union=(a,b)=>[...new Set([...(a||[]),...(b||[])])];
+  m.badges = union(local.badges, remote.badges);
+  m.claimedMilestones = union(local.claimedMilestones, remote.claimedMilestones);
+  m.companions = union(local.companions, remote.companions);
+  m.gamesPlayed = Math.max(local.gamesPlayed||0, remote.gamesPlayed||0);
+  m.totalMinutes = Math.max(local.totalMinutes||0, remote.totalMinutes||0);
+  const lsg = local.sg || {best:{},inv:{},skins:['basket'],skin:'basket'}, rsg = remote.sg || lsg;
+  const best = Object.assign({}, lsg.best);
+  Object.keys(rsg.best||{}).forEach(k=>{ best[k] = Math.max(best[k]||0, rsg.best[k]||0); });
+  m.sg = {best, inv: newer ? Object.assign({}, lsg.inv, rsg.inv) : lsg.inv, skins: union(lsg.skins, rsg.skins), skin: newer ? (rsg.skin||lsg.skin) : lsg.skin};
+  m.updatedAt = Math.max(local.updatedAt||0, remote.updatedAt||0);
+  return m;
+}
+/*MERGE_END*/
+
+async function loadProgress(){
+  try{
+    const raw = await Store.get('aseenat_progress');
+    if(raw){ progress = Object.assign(defaultProgress(), JSON.parse(raw)); }
+  }catch(e){}
+}
+async function saveProgress(){
+  const now = Date.now();
+  progress.totalMinutes += (now - sessionStart)/60000;
+  sessionStart = now;
+  progress.updatedAt = now;
+  await Store.set('aseenat_progress', JSON.stringify(progress));
+  Sync.schedule();
+}
+
+/* ---------- Optional online sync (offline-first) ---------- */
+const Sync = {
+  state:'off', last:0, timer:null,
+  ensureKey(){
+    if(progress.familyKey) return;
+    const a='abcdefghjkmnpqrstuvwxyz23456789', r=new Uint8Array(20);
+    crypto.getRandomValues(r);
+    progress.familyKey=[...r].map(x=>a[x%a.length]).join('');
+  },
+  url(p){ return progress.serverUrl.replace(/\/+$/,'')+p; },
+  enabled(){ return !!(progress.cloudOn && progress.serverUrl && progress.familyKey); },
+  statusText(){
+    const c=C();
+    if(!progress.cloudOn) return c.off;
+    if(this.state==='ok') return c.synced+' '+new Date(this.last).toLocaleTimeString();
+    if(this.state==='error') return c.syncError;
+    if(this.state==='pending') return c.syncing;
+    return c.waiting;
+  },
+  snapshot(){ const o=Object.assign({},progress); delete o.serverUrl; delete o.familyKey; delete o.cloudOn; return o; },
+  async pull(){
+    const r = await fetch(this.url('/api/progress'),{headers:{'X-Family-Key':progress.familyKey}});
+    if(r.status===404) return null;
+    if(!r.ok) throw new Error('pull '+r.status);
+    return r.json();
+  },
+  async push(){
+    const r = await fetch(this.url('/api/progress'),{method:'PUT',
+      headers:{'Content-Type':'application/json','X-Family-Key':progress.familyKey},
+      body:JSON.stringify(this.snapshot())});
+    if(!r.ok) throw new Error('push '+r.status);
+  },
+  async sync(){
+    if(!this.enabled()){ this.state='off'; return; }
+    if(!navigator.onLine){ this.state='waiting'; return; }
+    this.state='pending';
+    try{
+      const remote = await this.pull();
+      if(remote){ progress = mergeProgress(progress, remote); await Store.set('aseenat_progress', JSON.stringify(progress)); }
+      await this.push();
+      this.state='ok'; this.last=Date.now();
+    }catch(e){ console.error(e); this.state='error'; }
+  },
+  schedule(){ clearTimeout(this.timer); if(this.enabled()) this.timer=setTimeout(()=>this.sync(),4000); }
+};
+
+/* ---------- Downloadable content packs (new levels/worlds) ---------- */
+const clean = v => String(v==null?'':v).replace(/[<>&"'`]/g,'').slice(0,60);
+function sanitizeWorld(w){
+  if(!w || !w.id || !Array.isArray(w.levels)) return null;
+  const levels=[];
+  w.levels.forEach(l=>{
+    if(!l || !l.id) return;
+    const id=clean(l.id);
+    if(l.kind==='match' && Array.isArray(l.letters)){
+      const letters=l.letters.map(x=>({ch:clean(x.ch),name:clean(x.name||x.ch),word:clean(x.word),emoji:clean(x.emoji)})).filter(x=>x.ch&&x.emoji);
+      if(letters.length>=2) levels.push({id, kind:'match', langCode:l.langCode==='ar'?'ar':'en', letters});
+    } else if(l.kind==='count' && Array.isArray(l.nums)){
+      levels.push({id, kind:'count', nums:l.nums.map(Number).filter(n=>n>=1&&n<=20)});
+    } else if(l.kind==='math'){
+      levels.push({id, kind:'math', op:['+','-','mix'].includes(l.op)?l.op:'+', max:Math.min(20,Math.max(3,Number(l.max)||10)), count:Math.min(12,Math.max(3,Number(l.count)||5))});
+    }
+  });
+  if(!levels.length) return null;
+  const t=w.title||{};
+  return {id:'r-'+clean(w.id), key:'remote', title:{ar:clean(t.ar||w.id), en:clean(t.en||t.ar||w.id)},
+          emoji:clean(w.emoji)||'🌟', cls:['w1','w2','w3','w4'].includes(w.cls)?w.cls:'w1', remote:true, levels};
+}
+function worldTitle(w){ return w.title ? (w.title[progress.lang]||w.title.ar) : L().worlds[w.key]; }
+
+const Content = {
+  version:null,
+  apply(pack){
+    for(let i=WORLDS.length-1;i>=0;i--) if(WORLDS[i].remote) WORLDS.splice(i,1);
+    (pack.worlds||[]).map(sanitizeWorld).filter(Boolean).forEach(w=>WORLDS.push(w));
+    AudioPack.set(pack.audio||{});
+    this.version = pack.version;
+  },
+  async loadCached(){
+    const raw = await Store.get('aseenat_content');
+    if(raw){ try{ this.apply(JSON.parse(raw)); }catch(e){} }
+  },
+  async fetchAndApply(){
+    if(!progress.serverUrl || !navigator.onLine) return 'offline';
+    const r = await fetch(Sync.url('/api/content'));
+    if(!r.ok) return 'error';
+    const pack = await r.json();
+    const changed = pack.version !== this.version;
+    this.apply(pack);
+    await Store.set('aseenat_content', JSON.stringify(pack));
+    AudioPack.prefetch();
+    return changed ? 'updated' : 'same';
+  }
+};
+
+/* ---------- Recorded audio (cached for offline) with TTS fallback ---------- */
+const AudioPack = {
+  map:{}, current:null,
+  set(m){ this.map = m||{}; },
+  async prefetch(){
+    if(!('caches' in window)) return;
+    try{
+      const c = await caches.open('aseenat-audio');
+      for(const url of Object.values(this.map)){ if(!(await c.match(url))){ try{ await c.add(url); }catch(e){} } }
+    }catch(e){}
+  },
+  async play(lang,text){
+    const url = this.map[lang+':'+text];
+    if(!url || !('caches' in window)) return false;
+    try{
+      const c = await caches.open('aseenat-audio');
+      let r = await c.match(url);
+      if(!r && navigator.onLine){ await c.add(url); r = await c.match(url); }
+      if(!r) return false;
+      if(this.current){ this.current.pause(); }
+      this.current = new Audio(URL.createObjectURL(await r.blob()));
+      await this.current.play();
+      return true;
+    }catch(e){ return false; }
+  }
+};
+
+/* ---------- Speech ---------- */
+function bestVoice(langCode){
+  try{
+    const want = langCode==='ar' ? 'ar' : 'en';
+    const vs = speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(want));
+    if(!vs.length) return null;
+    const online = navigator.onLine;
+    const score = v => (/neural|natural|google|enhanced|premium/i.test(v.name)?2:0) + (online ? (v.localService?0:1) : (v.localService?1:-5));
+    return vs.sort((a,b)=>score(b)-score(a))[0];
+  }catch(e){ return null; }
+}
+function ttsSpeak(text, langCode){
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = langCode==='ar' ? 'ar-SA' : 'en-US';
+    const v = bestVoice(langCode); if(v){ u.voice = v; u.lang = v.lang; }
+    u.rate = 0.85; u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speak(text, langCode){
+  if(!progress.soundOn) return;
+  AudioPack.play(langCode, text).then(ok=>{ if(!ok) ttsSpeak(text, langCode); });
+}
+
+/* ---------- App state ---------- */
+const S = {screen:'home', worldId:null, levelId:null, quiz:null};
+function L(){ return STR[progress.lang]; }
+function praiseText(){
+  const p = pick(PRAISE[progress.lang]);
+  return p.replace('{n}', progress.childName || (progress.lang==='ar'?'بطلة':'Champ'));
+}
+function companionEmoji(){
+  const c = COMPANIONS.find(c=>c.id===progress.activeCompanion) || COMPANIONS[0];
+  return c.emoji;
+}
+function companionAvatarMarkup(extra=''){
+  if(progress.activeCompanion==='aseenat') return `<img class="aseenat-photo ${extra}" src="aseenat_photos/aseenat-main.jpeg" alt="أسينات">`;
+  return `<span style="font-size:52px;">${companionEmoji()}</span>`;
+}
+
+/* ---------- Level helpers ---------- */
+function isLevelUnlocked(world, idx){
+  if(world.requires){
+    const reqWorld = WORLDS.find(w=>w.id===world.requires);
+    const doneCount = reqWorld.levels.filter(l=>progress.completed[l.id]).length;
+    if(doneCount < (world.requiresCount||1)) return false;
+  }
+  if(idx===0) return true;
+  return !!progress.completed[world.levels[idx-1].id];
+}
+function worldProgressCount(world){ return world.levels.filter(l=>progress.completed[l.id]).length; }
+function totalLevelsDone(){ return Object.keys(progress.completed).length; }
+function totalLevelsAll(){ return WORLDS.reduce((s,w)=>s+w.levels.length,0); }
+function currentLevelBadge(){ return 1 + Math.floor(progress.stars/25); }
+
+/* ---------- Badges ---------- */
+const BADGE_DEFS = [
+  {id:'first', icon:'🌟', title:{ar:'أول مرحلة',en:'First Level'}, check:()=>totalLevelsDone()>=1},
+  {id:'ten_stars', icon:'⭐', title:{ar:'10 نجوم',en:'10 Stars'}, check:()=>progress.stars>=10},
+  {id:'thirty_stars', icon:'✨', title:{ar:'30 نجمة',en:'30 Stars'}, check:()=>progress.stars>=30},
+  {id:'coins50', icon:'🪙', title:{ar:'50 عملة',en:'50 Coins'}, check:()=>progress.coins>=50},
+  {id:'ar_world', icon:'🌳', title:{ar:'بطلة الحروف العربية',en:'Arabic Master'}, check:()=>WORLDS.find(w=>w.id==='w-arL').levels.every(l=>progress.completed[l.id])},
+  {id:'en_world', icon:'🔤', title:{ar:'English Star',en:'English Star'}, check:()=>WORLDS.find(w=>w.id==='w-enL').levels.every(l=>progress.completed[l.id])},
+  {id:'num_world', icon:'🔢', title:{ar:'ملكة الأرقام',en:'Number Queen'}, check:()=>WORLDS.find(w=>w.id==='w-num').levels.every(l=>progress.completed[l.id])},
+  {id:'math_world', icon:'🏰', title:{ar:'عبقرية الحساب',en:'Math Genius'}, check:()=>WORLDS.find(w=>w.id==='w-math').levels.every(l=>progress.completed[l.id])},
+  {id:'all_done', icon:'👑', title:{ar:'بطلة أسينات الكبرى',en:'Grand Champion'}, check:()=>totalLevelsDone()>=totalLevelsAll()}
+];
+function checkNewBadges(){
+  const fresh=[];
+  BADGE_DEFS.forEach(b=>{ if(!progress.badges.includes(b.id) && b.check()){ progress.badges.push(b.id); fresh.push(b);} });
+  return fresh;
+}
+
+/* ---------- Quiz builders ---------- */
+function buildQuestions(level){
+  if(level.kind==='match'){
+    return [{kind:'match', letters:level.letters, langCode:level.langCode}];
+  }
+  if(level.kind==='count'){
+    return level.nums.map(n=>{
+      const pool = shuffle(range(1,20).filter(x=>x!==n)).slice(0,2);
+      const opts = shuffle([...pool, n]);
+      return {kind:'count', n, options:opts, correctIndex: opts.indexOf(n)};
+    });
+  }
+  if(level.kind==='math'){
+    const qs=[];
+    for(let i=0;i<level.count;i++){
+      let op = level.op==='mix' ? (Math.random()<0.5?'+':'-') : level.op;
+      let a,b,ans;
+      if(op==='+'){ a = randInt(1, level.max-1); b = randInt(1, level.max-a); ans = a+b; }
+      else { a = randInt(2, level.max); b = randInt(1, a-1); ans = a-b; }
+      const upper = Math.max(level.max, ans)+3;
+      const pool = shuffle(range(0,upper).filter(x=>x!==ans)).slice(0,2);
+      const opts = shuffle([...pool, ans]);
+      qs.push({kind:'math', a, b, op, ans, options:opts, correctIndex:opts.indexOf(ans)});
+    }
+    return qs;
+  }
+  return [];
+}
+
+/* ---------- Rendering ---------- */
+const app = $('#app');
+function setDir(){
+  document.documentElement.lang = progress.lang;
+  document.documentElement.dir = progress.lang==='ar' ? 'rtl' : 'ltr';
+}
+function sparkles(n){
+  let h='';
+  for(let i=0;i<n;i++){
+    const size = randInt(2,4);
+    h += `<div class="spark" style="width:${size}px;height:${size}px; top:${randInt(0,90)}%; left:${randInt(0,95)}%; animation-delay:${(Math.random()*3).toFixed(2)}s"></div>`;
+  }
+  return h;
+}
+function toast(msg){
+  const d = document.createElement('div');
+  d.textContent = msg;
+  d.style.cssText = 'position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.75); color:#fff; padding:10px 18px; border-radius:20px; font-weight:700; z-index:999; max-width:80vw; text-align:center;';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(), 1800);
+}
+
+const NAV_SCREENS = {home:'home', map:'map', games:'arcade', prizes:'prizes', ach:'achievements', parent:'parentGate', settings:'settings'};
+function bottomNav(activeKey){
+  const t = L();
+  const order = ['home','map','games','prizes','ach','parent','settings'];
+  const icons = {home:'🏠',map:'🗺️',games:'🎮',prizes:'🎁',ach:'🏆',parent:'👨‍👩‍👧',settings:'⚙️'};
+  return `<div class="bottom-nav">
+    ${order.map(k=>`<div class="nav-item ${activeKey===k?'active':''}" data-nav="${k}"><span class="ne">${icons[k]}</span>${t.nav[k]}</div>`).join('')}
+  </div>`;
+}
+function wireNav(){
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    item.onclick = ()=>{ S.screen = NAV_SCREENS[item.dataset.nav]; render(); };
+  });
+}
+
+function render(){
+  setDir();
+  if(S.screen==='arcade') return renderArcade();
+  if(S.screen==='multiplayer') return renderMultiplayer();
+  if(S.screen==='arcadePre') return renderArcadePre();
+  if(S.screen==='arcadeGame') return renderArcadeGame();
+  if(S.screen==='arcadeResult') return renderArcadeResult();
+  if(S.screen==='shop') return renderShop();
+  if(S.screen==='home') return renderHome();
+  if(S.screen==='map') return renderMap();
+  if(S.screen==='world') return renderWorld();
+  if(S.screen==='quiz') return renderQuiz();
+  if(S.screen==='reward') return renderReward();
+  if(S.screen==='achievements') return renderAchievements();
+  if(S.screen==='prizes') return renderPrizes();
+  if(S.screen==='companions') return renderCompanions();
+  if(S.screen==='settings') return renderSettings();
+  if(S.screen==='parentGate') return renderParentGate();
+  if(S.screen==='parentDash') return renderParentDash();
+}
+
+function renderHome(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen" style="position:relative;">
+      ${sparkles(20)}
+      <div class="topbar">
+        <button class="icon-btn" id="settingsBtn">⚙️</button>
+        <div style="display:flex; gap:8px;">
+          <div class="pill">⭐ ${progress.stars}</div>
+          <div class="pill">🪙 ${progress.coins}</div>
+        </div>
+        <button class="icon-btn" id="parentBtn">👨‍👩‍👧</button>
+      </div>
+      <div class="top-col">
+        <div class="crown-row">👑</div>
+        <div class="brand-card">
+          <div style="text-align:center;">
+            <h1 class="title">${t.appTitle} <span class="accent">${t.appTitle2}</span></h1>
+            <p class="subtitle">${t.tagline}</p>
+          </div>
+          <div class="avatar-wrap">
+            <div>${companionAvatarMarkup()}</div>
+            <div class="msg">${t.welcomeMsg(progress.childName)}</div>
+          </div>
+          <div style="text-align:center; margin-top:14px;">
+            <button class="btn pink" id="playBtn">${t.play}</button>
+          </div>
+          <div class="lang-row">
+            <button class="lang-btn ${progress.lang==='ar'?'active':''}" data-lang="ar">العربية</button>
+            <button class="lang-btn ${progress.lang==='en'?'active':''}" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-item" data-go="arcade"><span class="qe">🎮</span>${G().arcadeShort}</div>
+          <div class="quick-item" data-go="prizes"><span class="qe">🎁</span>${t.quick.box}</div>
+          <div class="quick-item" data-go="achievements"><span class="qe">🏆</span>${t.quick.ach}</div>
+          <div class="quick-item" data-go="map"><span class="qe">🗺️</span>${t.quick.map}</div>
+          <div class="quick-item" data-go="companions"><span class="qe">🐼</span>${t.quick.chars}</div>
+        </div>
+        <p style="opacity:.55; font-size:11px; margin-top:16px;">${t.noAds}</p>
+      </div>
+    </div>
+    ${bottomNav('home')}`;
+  $('#settingsBtn').onclick = ()=>{ S.screen='settings'; render(); };
+  $('#parentBtn').onclick = ()=>{ S.screen='parentGate'; render(); };
+  $('#playBtn').onclick = ()=>{ S.screen='map'; render(); };
+  document.querySelectorAll('.lang-btn').forEach(b=> b.onclick = ()=>{ progress.lang=b.dataset.lang; saveProgress(); render(); });
+  document.querySelectorAll('.quick-item').forEach(b=> b.onclick = ()=>{ S.screen=b.dataset.go; render(); });
+  wireNav();
+}
+
+function renderMap(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="homeBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">🗺️ ${t.quick.map}</div>
+        <div class="pill">⭐ ${progress.stars}</div>
+      </div>
+      <div class="top-col">
+        <div style="margin-bottom:6px;">${companionAvatarMarkup('large')}</div>
+        <div class="world-grid">
+          ${WORLDS.map(w=>{
+            const done = worldProgressCount(w), total = w.levels.length;
+            const locked = w.requires ? (WORLDS.find(x=>x.id===w.requires).levels.filter(l=>progress.completed[l.id]).length < (w.requiresCount||1)) : false;
+            return `<div class="world-card ${w.cls} ${locked?'locked':''}" data-w="${w.id}">
+              <div class="emoji">${locked?'🔒':w.emoji}</div>
+              <div class="wtitle">${worldTitle(w)}</div>
+              <div class="wprog">${'⭐'.repeat(0)}${done}/${total}</div>
+              <div class="progress-ring-bg"><div class="progress-ring-fill" style="width:${(done/total*100)||0}%"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    ${bottomNav('map')}`;
+  $('#homeBtn').onclick = ()=>{ S.screen='home'; render(); };
+  document.querySelectorAll('.world-card').forEach(card=>{
+    card.onclick = ()=>{
+      const w = WORLDS.find(x=>x.id===card.dataset.w);
+      if(card.classList.contains('locked')){ toast(t.world_locked); return; }
+      S.worldId = w.id; S.screen='world'; render();
+    };
+  });
+  wireNav();
+}
+
+function renderWorld(){
+  const t = L();
+  const world = WORLDS.find(w=>w.id===S.worldId);
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">${world.emoji} ${worldTitle(world)}</div>
+        <div></div>
+      </div>
+      <div class="path-map">
+        ${world.levels.map((lvl,idx)=>{
+          const unlocked = isLevelUnlocked(world, idx);
+          const starsEarned = progress.completed[lvl.id] || 0;
+          const label = lvl.kind==='match' ? lvl.letters.map(l=>l.ch).join(' ') :
+                        lvl.kind==='count' ? lvl.nums[0]+'-'+lvl.nums[lvl.nums.length-1] :
+                        (lvl.op==='+'?'+':lvl.op==='-'?'−':'±')+' ≤'+lvl.max;
+          const rev = idx%2===1;
+          return `<div class="path-row ${rev?'rev':''}">
+            <div class="island ${world.cls} ${unlocked?'':'locked'}" data-l="${lvl.id}">
+              <div class="inum">${idx+1}</div>
+              <div class="ititle">${label}</div>
+              <div class="istars">${unlocked ? '⭐'.repeat(starsEarned)+'☆'.repeat(3-starsEarned) : ''}</div>
+            </div>
+            ${idx<world.levels.length-1 ? '<div class="connector"></div>' : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  $('#backBtn').onclick = ()=>{ S.screen='map'; render(); };
+  document.querySelectorAll('.island').forEach(node=>{
+    node.onclick = ()=>{
+      if(node.classList.contains('locked')){ toast(t.locked_lvl); return; }
+      const lvl = world.levels.find(l=>l.id===node.dataset.l);
+      startLevel(world, lvl);
+    };
+  });
+}
+
+function startLevel(world, level){
+  S.worldId = world.id; S.levelId = level.id;
+  S.quiz = { level, questions: buildQuestions(level), idx:0, mistakes:0, answeredCurrent:false };
+  S.screen='quiz';
+  render();
+}
+
+function renderQuiz(){
+  const t = L();
+  const {questions, idx} = S.quiz;
+  const q = questions[idx];
+  const progressPct = (idx/questions.length)*100;
+
+  if(q.kind==='match'){ return renderMatchQuiz(q); }
+
+  let promptHtml = '', optionsHtml = '';
+  if(q.kind==='count'){
+    promptHtml = `<div style="font-size:17px; font-weight:700; margin-bottom:4px;">${t.howMany}</div>
+      <div class="objects-row">${'🍎'.repeat(q.n).split('').join(' ')}</div>`;
+    optionsHtml = `<div class="options-grid">${q.options.map((o,i)=>`<button class="opt-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+  } else if(q.kind==='math'){
+    const symOp = q.op==='+' ? '+' : '−';
+    promptHtml = `<div style="font-size:17px; font-weight:700; margin-bottom:4px;">${t.solveIt}</div>
+      <div class="objects-row">${'🍏'.repeat(q.a).split('').join(' ')} <span style="font-size:26px;">${symOp}</span> ${'🍎'.repeat(q.b).split('').join(' ')}</div>
+      <div class="math-line">${q.a} ${symOp} ${q.b} = ?</div>`;
+    optionsHtml = `<div class="options-grid">${q.options.map((o,i)=>`<button class="opt-btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+  }
+
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="exitBtn">✕</button>
+        <div class="pill">${idx+1}/${questions.length}</div>
+        <div class="pill">⭐ ${progress.stars}</div>
+      </div>
+      <div class="progress-bar-top"><div class="progress-bar-top-fill" style="width:${progressPct}%"></div></div>
+      <div class="center-col">
+        <div class="quiz-card">
+          ${promptHtml}
+          ${optionsHtml}
+          <div class="feedback-msg" id="feedback"></div>
+        </div>
+      </div>
+    </div>`;
+  $('#exitBtn').onclick = ()=>{ S.screen='world'; render(); };
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(S.quiz.answeredCurrent) return;
+      const i = parseInt(btn.dataset.i,10);
+      const correct = i===q.correctIndex;
+      S.quiz.answeredCurrent = true;
+      document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+      if(correct){
+        btn.classList.add('correct');
+        $('#feedback').textContent = praiseText();
+        speak(praiseText(), progress.lang);
+      } else {
+        btn.classList.add('wrong');
+        S.quiz.mistakes++;
+        document.querySelectorAll('.opt-btn')[q.correctIndex].classList.add('correct');
+        $('#feedback').textContent = t.tryAgain;
+      }
+      setTimeout(()=>{
+        S.quiz.idx++; S.quiz.answeredCurrent = false;
+        if(S.quiz.idx >= questions.length) finishLevel(); else render();
+      }, 1100);
+    };
+  });
+}
+
+function renderMatchQuiz(q){
+  const t = L();
+  const leftOrder = q.letters;
+  const rightOrder = shuffle(q.letters);
+  let selectedLetter = null;
+  const matched = new Set();
+  let mistakes = 0;
+
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="exitBtn">✕</button>
+        <div class="pill">${t.matchIt}</div>
+        <div class="pill">⭐ ${progress.stars}</div>
+      </div>
+      <div class="center-col">
+        <div class="quiz-card">
+          <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${t.matchIt}</div>
+          <div class="match-wrap">
+            <div class="match-col" id="leftCol">
+              ${leftOrder.map(l=>`<button class="match-btn" data-ch="${l.ch}">${l.ch}</button>`).join('')}
+            </div>
+            <div class="match-col" id="rightCol">
+              ${rightOrder.map(l=>`<button class="match-btn" data-ch="${l.ch}">${l.emoji}</button>`).join('')}
+            </div>
+          </div>
+          <div class="feedback-msg" id="feedback"></div>
+        </div>
+      </div>
+    </div>`;
+  $('#exitBtn').onclick = ()=>{ S.screen='world'; render(); };
+
+  function checkDone(){
+    if(matched.size === q.letters.length){
+      setTimeout(()=>{
+        S.quiz.mistakes = mistakes;
+        S.quiz.idx++;
+        finishLevel();
+      }, 700);
+    }
+  }
+
+  document.querySelectorAll('#leftCol .match-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(matched.has(btn.dataset.ch)) return;
+      document.querySelectorAll('#leftCol .match-btn').forEach(b=>b.classList.remove('picked'));
+      btn.classList.add('picked');
+      selectedLetter = btn.dataset.ch;
+      const letterObj = q.letters.find(l=>l.ch===selectedLetter);
+      speak(letterObj.name, q.langCode);
+    };
+  });
+  document.querySelectorAll('#rightCol .match-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(matched.has(btn.dataset.ch)) return;
+      if(!selectedLetter){ $('#feedback').textContent = t.matchIt; return; }
+      if(btn.dataset.ch === selectedLetter){
+        matched.add(selectedLetter);
+        document.querySelector(`#leftCol .match-btn[data-ch="${selectedLetter}"]`).classList.add('done');
+        document.querySelector(`#leftCol .match-btn[data-ch="${selectedLetter}"]`).classList.remove('picked');
+        btn.classList.add('done');
+        document.querySelector(`#leftCol .match-btn[data-ch="${selectedLetter}"]`).disabled = true;
+        btn.disabled = true;
+        $('#feedback').textContent = praiseText();
+        selectedLetter = null;
+        checkDone();
+      } else {
+        mistakes++;
+        btn.classList.add('shake');
+        setTimeout(()=>btn.classList.remove('shake'), 400);
+        $('#feedback').textContent = t.tryAgain;
+      }
+    };
+  });
+}
+
+function finishLevel(){
+  const {level, mistakes, questions} = S.quiz;
+  const total = level.kind==='match' ? level.letters.length : questions.length;
+  let stars;
+  if(mistakes===0) stars=3;
+  else if(mistakes<=Math.ceil(total*0.3)) stars=2;
+  else stars=1;
+
+  const prevStars = progress.completed[level.id] || 0;
+  if(stars > prevStars){ progress.stars += (stars - prevStars); progress.completed[level.id] = stars; }
+  const coinsEarned = 10 + stars*2;
+  progress.coins += coinsEarned;
+  progress.gamesPlayed += 1;
+
+  const newBadges = checkNewBadges();
+  saveProgress();
+
+  S.reward = {stars, coinsEarned, newBadges};
+  S.screen = 'reward';
+  render();
+}
+
+function renderReward(){
+  const t = L();
+  const {stars, coinsEarned, newBadges} = S.reward;
+  let confetti = '';
+  const colors = ['var(--pink)','var(--gold)','var(--mint)','var(--sky)'];
+  for(let i=0;i<24;i++){
+    confetti += `<div class="confetti" style="left:${randInt(0,100)}%; background:${pick(colors)}; animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s; animation-delay:${(Math.random()*.6).toFixed(2)}s;"></div>`;
+  }
+  app.innerHTML = `
+    <div class="screen" style="position:relative;">
+      ${confetti}
+      <div class="center-col">
+        <div class="chest">🏆</div>
+        <h1 class="title">${t.levelDone}</h1>
+        <div class="reward-stat">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <div class="reward-stat">🪙 +${coinsEarned}</div>
+        ${newBadges.length ? `<div class="avatar-wrap" style="margin-top:10px; max-width:300px;"><div>${t.newBadge}</div></div><div class="badge-grid">${newBadges.map(b=>`<div class="badge"><span class="bicon">${b.icon}</span>${b.title[progress.lang]}</div>`).join('')}</div>` : ''}
+        <div style="display:flex; gap:12px; margin-top:22px;">
+          <button class="btn ghost" id="mapBtn">${t.backMap}</button>
+        </div>
+      </div>
+    </div>`;
+  $('#mapBtn').onclick = ()=>{ S.screen='world'; render(); };
+}
+
+function renderAchievements(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">🏆 ${t.achievements}</div>
+        <div></div>
+      </div>
+      <div class="top-col">
+        <div class="badge-grid">
+          ${BADGE_DEFS.map(b=>{
+            const earned = progress.badges.includes(b.id);
+            return `<div class="badge ${earned?'':'locked'}"><span class="bicon">${earned?b.icon:'❔'}</span>${b.title[progress.lang]}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    ${bottomNav('ach')}`;
+  $('#backBtn').onclick = ()=>{ S.screen='home'; render(); };
+  wireNav();
+}
+
+function renderPrizes(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">🎁 ${t.prizeBox}</div>
+        <div class="pill">🪙 ${progress.coins}</div>
+      </div>
+      <div class="top-col">
+        <div class="chest" style="margin-bottom:6px;">🧰</div>
+        ${MILESTONES.map(m=>{
+          const claimed = progress.claimedMilestones.includes(m);
+          const reached = progress.stars >= m;
+          const pct = Math.min(100, (progress.stars/m*100));
+          return `<div class="milestone">
+            <div class="micon">${claimed?'✅':reached?'🎁':'🔒'}</div>
+            <div class="minfo">
+              ${m} ${t.totalStars}
+              <div class="mbar"><div class="mbar-fill" style="width:${pct}%"></div></div>
+              <div style="font-weight:400; font-size:12px; opacity:.8;">${Math.min(progress.stars,m)}/${m}</div>
+            </div>
+            ${claimed ? `<span style="font-size:12px; font-weight:700;">${t.claimed}</span>` :
+              reached ? `<button class="btn mint small" data-claim="${m}">${t.openBox}</button>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    ${bottomNav('prizes')}`;
+  $('#backBtn').onclick = ()=>{ S.screen='home'; render(); };
+  document.querySelectorAll('[data-claim]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const m = parseInt(btn.dataset.claim,10);
+      progress.claimedMilestones.push(m);
+      const coinsEarned = m;
+      progress.coins += coinsEarned;
+      saveProgress();
+      toast('🪙 +'+coinsEarned);
+      renderPrizes();
+    };
+  });
+  wireNav();
+}
+
+function renderCompanions(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">🐼 ${t.companions}</div>
+        <div class="pill">🪙 ${progress.coins}</div>
+      </div>
+      <div class="top-col">
+        <div class="companion-grid">
+          ${COMPANIONS.map(c=>{
+            const owned = progress.companions.includes(c.id);
+            const active = progress.activeCompanion===c.id;
+            return `<div class="companion-card ${active?'active':''}">
+              <div class="ce">${c.id==='aseenat'?'<img class="aseenat-photo" src="aseenat_photos/aseenat-main.jpeg" alt="أسينات">':c.emoji}</div>
+              <div class="cn">${c.name[progress.lang]}</div>
+              ${owned
+                ? `<button class="btn ${active?'mint':'ghost'} small" data-select="${c.id}">${active?t.selected:t.select}</button>`
+                : `<div class="cost">🪙 ${c.cost}</div><button class="btn small" data-buy="${c.id}">${t.buy}</button>`
+              }
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  $('#backBtn').onclick = ()=>{ S.screen='home'; render(); };
+  document.querySelectorAll('[data-select]').forEach(btn=>{
+    btn.onclick = ()=>{ progress.activeCompanion = btn.dataset.select; saveProgress(); renderCompanions(); };
+  });
+  document.querySelectorAll('[data-buy]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const c = COMPANIONS.find(x=>x.id===btn.dataset.buy);
+      if(progress.coins < c.cost){ toast(t.notEnoughCoins); return; }
+      progress.coins -= c.cost;
+      progress.companions.push(c.id);
+      progress.activeCompanion = c.id;
+      saveProgress();
+      renderCompanions();
+    };
+  });
+}
+
+function renderSettings(){
+  const t = L();
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">⚙️ ${t.settingsTitle}</div>
+        <div></div>
+      </div>
+      <div class="top-col">
+        <div class="parent-card">
+          <div class="toggle-row"><span>${t.sound}</span><div class="switch ${progress.soundOn?'on':''}" id="soundToggle"></div></div>
+          <div class="lang-row" style="margin-top:10px;">
+            <button class="lang-btn ${progress.lang==='ar'?'active':''}" data-lang="ar">العربية</button>
+            <button class="lang-btn ${progress.lang==='en'?'active':''}" data-lang="en">English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${bottomNav('settings')}`;
+  $('#backBtn').onclick = ()=>{ S.screen='home'; render(); };
+  $('#soundToggle').onclick = (e)=>{ e.target.classList.toggle('on'); progress.soundOn = e.target.classList.contains('on'); saveProgress(); };
+  document.querySelectorAll('.lang-btn').forEach(b=> b.onclick = ()=>{ progress.lang=b.dataset.lang; saveProgress(); render(); });
+  wireNav();
+}
+
+/* ================= ARCADE: Star Catcher ================= */
+const GAME_STR = {
+  ar:{arcadeShort:'ألعاب ممتعة', gameName:'صيّادة النجوم', shop:'المتجر', shopTitle:'متجر أسينات', powerups:'مساعدات', skins:'سلال الصيد',
+      buy:'شراء', owned:'تملكينها', equip:'استخدام', equipped:'مُستخدمة', notEnough:'لا يوجد عملات كافية',
+      goal:'الهدف', start:'ابدأ اللعب ▶', pick:'اختاري مساعداتك (اختياري)', noPowers:'ما عندك مساعدات — اشتريها من المتجر!',
+      howTo:'حرّكي السلة بإصبعك والتقطي النجوم والفواكه 🌟 وتجنّبي السحب العاصفة ⛈️',
+      win:'أحسنتِ! أكملتِ المرحلة 🎉', lose:'حاولي مرة أخرى يا بطلة!', again:'إعادة', next:'المرحلة التالية ▶', hub:'عالم الألعاب',
+      openChest:'افتحي الصندوق', prize:'جائزتك:', level:'المرحلة', gotCoins:'العملات المكتسبة'},
+  en:{arcadeShort:'Fun Games', gameName:'Star Catcher', shop:'Shop', shopTitle:"Aseenat's Shop", powerups:'Power-ups', skins:'Baskets',
+      buy:'Buy', owned:'Owned', equip:'Use', equipped:'In use', notEnough:'Not enough coins',
+      goal:'Goal', start:'Play ▶', pick:'Pick your power-ups (optional)', noPowers:'No power-ups yet — buy some in the shop!',
+      howTo:'Move the basket with your finger, catch stars and fruit 🌟 and avoid storm clouds ⛈️',
+      win:'Well done! Level complete 🎉', lose:'Try again, champ!', again:'Retry', next:'Next level ▶', hub:'Game World',
+      openChest:'Open the chest', prize:'Your prize:', level:'Level', gotCoins:'Coins earned'}
+};
+function G(){ return GAME_STR[progress.lang]; }
+const POWERUPS = [
+  {id:'heart', emoji:'💖', cost:20, n:{ar:'قلب إضافي',en:'Extra heart'}, d:{ar:'حياة زيادة في المرحلة',en:'One extra life'}},
+  {id:'magnet', emoji:'🧲', cost:30, n:{ar:'مغناطيس',en:'Magnet'}, d:{ar:'يجذب النجوم نحو السلة',en:'Pulls stars to your basket'}},
+  {id:'slow', emoji:'🐢', cost:25, n:{ar:'تباطؤ',en:'Slow-mo'}, d:{ar:'كل شيء ينزل أبطأ',en:'Everything falls slower'}},
+  {id:'shield', emoji:'🛡️', cost:35, n:{ar:'درع',en:'Shield'}, d:{ar:'يحميك من 3 سحب',en:'Blocks 3 storm clouds'}}
+];
+const SKINS = [
+  {id:'basket', emoji:'🧺', cost:0, n:{ar:'السلة العادية',en:'Basket'}},
+  {id:'bucket', emoji:'🪣', cost:40, n:{ar:'الدلو',en:'Bucket'}},
+  {id:'hat', emoji:'🎩', cost:70, n:{ar:'القبعة السحرية',en:'Magic hat'}},
+  {id:'bag', emoji:'🛍️', cost:100, n:{ar:'حقيبة التسوق',en:'Shopping bag'}},
+  {id:'unicorn', emoji:'🦄', cost:200, n:{ar:'اليونيكورن',en:'Unicorn'}}
+];
+const THEME_COLORS = [['#7fd0ff','#e6f7ff'],['#ff9f7a','#ffe3c2'],['#a58cff','#ffd0ef'],['#6fdcb8','#e4fff3'],['#1f2468','#6a5acd']];
+const THEME_ICONS = ['☀️','🌇','🌸','🌿','🌙'];
+function SG(){ if(!progress.sg) progress.sg = defaultSG(); return progress.sg; }
+
+/*GAME_START*/
+function levelParams(n){
+  return {goal:8+2*n, spawn:Math.max(0.5,1.1-0.05*n), speed:110+16*n, cloudP:n<2?0:Math.min(0.1+0.015*n,0.25), theme:(n-1)%5};
+}
+function createGame(w,h,n,powers,skin){
+  const P = levelParams(n), sc = Math.max(0.8, Math.min(1.4, h/600));
+  const g = {w,h,n,P,sc,x:w/2,tx:w/2,bw:Math.min(120,w*0.24),items:[],parts:[],texts:[],t:0,spawnT:0.4,
+             caught:0,hits:0,lives:3+(powers.heart?1:0),coins:0,shield:powers.shield?3:0,magnet:!!powers.magnet,slow:!!powers.slow,
+             state:'play',shake:0,skin,keys:{l:false,r:false},events:[]};
+  const by = h - 62*sc;
+  const FOOD = ['⭐','🌟','🍎','🍓','🍒','🍊'];
+  g.step = function(dt){
+    g.shake = Math.max(0, g.shake-dt);
+    for(const p of g.parts){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=320*dt; p.life-=dt; }
+    g.parts = g.parts.filter(p=>p.life>0);
+    for(const tx of g.texts){ tx.y-=45*dt; tx.life-=dt; }
+    g.texts = g.texts.filter(t=>t.life>0);
+    if(g.state!=='play') return;
+    g.t += dt;
+    if(g.keys.l) g.tx -= 560*sc*dt;
+    if(g.keys.r) g.tx += 560*sc*dt;
+    g.tx = Math.max(g.bw/2, Math.min(w-g.bw/2, g.tx));
+    g.x += (g.tx-g.x)*Math.min(1,dt*14);
+    g.spawnT -= dt;
+    if(g.spawnT<=0){
+      const r = Math.random(); let it;
+      if(r<P.cloudP) it={bad:true,e:'⛈️',val:0,coin:0};
+      else if(r<P.cloudP+0.06) it={bad:false,e:'💎',val:3,coin:5};
+      else it={bad:false,e:FOOD[Math.floor(Math.random()*FOOD.length)],val:1,coin:1};
+      it.x0 = 26*sc + Math.random()*(w-52*sc); it.x = it.x0; it.y = -30;
+      it.vy = P.speed*sc*(g.slow?0.7:1)*(0.85+Math.random()*0.35);
+      it.size = (it.bad?48:40)*sc; it.ph = Math.random()*6.28;
+      g.items.push(it);
+      g.spawnT = P.spawn*(0.8+Math.random()*0.5);
+    }
+    const keep=[];
+    for(const it of g.items){
+      it.y += it.vy*dt;
+      if(g.magnet && !it.bad && it.y>by-230*sc) it.x0 += (g.x-it.x0)*Math.min(1,dt*2.6);
+      it.x = it.x0 + Math.sin(g.t*2+it.ph)*10*sc;
+      const hit = it.y>by-34*sc && it.y<by+20*sc && Math.abs(it.x-g.x)<g.bw/2+it.size*0.3;
+      if(hit){
+        if(it.bad){
+          if(g.shield>0){ g.shield--; g.events.push('shield'); g.texts.push({x:it.x,y:it.y,t:'🛡️',life:.8}); }
+          else{
+            g.lives--; g.hits++; g.shake=.4; g.events.push('hit');
+            if(g.lives<=0){ g.state='lose'; g.events.push('lose'); }
+          }
+        } else {
+          g.caught += it.val; g.coins += it.coin; g.events.push('catch');
+          g.texts.push({x:it.x,y:it.y,t:'+'+it.val,life:.7});
+          for(let i=0;i<8;i++) g.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*260,vy:-Math.random()*220,life:.6,c:['#FFC93C','#FF6FA5','#3ED9A0','#fff'][i%4]});
+          if(g.caught>=P.goal && g.state==='play'){ g.state='win'; g.events.push('win'); }
+        }
+      } else if(it.y < h+50) keep.push(it);
+    }
+    g.items = keep;
+  };
+  g.draw = function(ctx){
+    const col = THEME_COLORS[P.theme];
+    ctx.save();
+    if(g.shake>0) ctx.translate((Math.random()-.5)*10*g.shake*2,(Math.random()-.5)*6*g.shake*2);
+    const grd = ctx.createLinearGradient(0,0,0,h); grd.addColorStop(0,col[0]); grd.addColorStop(1,col[1]);
+    ctx.fillStyle = grd; ctx.fillRect(-20,-20,w+40,h+40);
+    ctx.font = (44*sc)+'px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(THEME_ICONS[P.theme], w*0.82, 54*sc);
+    if(P.theme===4){ ctx.fillStyle='rgba(255,255,255,.8)'; for(let i=0;i<24;i++){ ctx.fillRect((i*97)%w, (i*53)%(h*0.6), 2, 2); } }
+    ctx.fillStyle='rgba(255,255,255,.55)';
+    for(let i=0;i<3;i++){ const cx=((g.t*14*(i+1)+i*160)%(w+160))-80, cy=70*sc+i*70*sc; ctx.beginPath(); ctx.arc(cx,cy,22*sc,0,6.3); ctx.arc(cx+24*sc,cy+4,18*sc,0,6.3); ctx.arc(cx-24*sc,cy+6,16*sc,0,6.3); ctx.fill(); }
+    ctx.fillStyle='rgba(60,160,110,.55)'; ctx.beginPath(); ctx.moveTo(0,h); ctx.quadraticCurveTo(w*0.3,h-90*sc,w*0.6,h-30*sc); ctx.quadraticCurveTo(w*0.85,h-70*sc,w,h-20*sc); ctx.lineTo(w,h); ctx.fill();
+    ctx.font = '1px serif';
+    for(const it of g.items){ ctx.font=it.size+'px serif'; ctx.fillText(it.e,it.x,it.y); }
+    ctx.font = (g.bw*0.9)+'px serif'; ctx.fillText(g.skin,g.x,by);
+    if(g.shield>0){ ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(g.x,by,g.bw*0.62,0,6.3); ctx.stroke(); }
+    for(const p of g.parts){ ctx.fillStyle=p.c; ctx.globalAlpha=Math.max(0,p.life/.6); ctx.fillRect(p.x,p.y,5,5); }
+    ctx.globalAlpha=1;
+    ctx.font='bold '+(22*sc)+'px sans-serif'; ctx.fillStyle='#fff';
+    for(const t of g.texts){ ctx.globalAlpha=Math.max(0,Math.min(1,t.life*2)); ctx.fillText(t.t,t.x,t.y); }
+    ctx.globalAlpha=1;
+    ctx.restore();
+  };
+  return g;
+}
+/*GAME_END*/
+
+let _ac=null;
+function beep(freq,dur,type){
+  if(!progress.soundOn) return;
+  try{
+    const AC = window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    _ac = _ac || new AC();
+    const o=_ac.createOscillator(), gn=_ac.createGain();
+    o.type=type||'sine'; o.frequency.value=freq; gn.gain.value=.08;
+    o.connect(gn); gn.connect(_ac.destination);
+    o.start(); gn.gain.exponentialRampToValueAtTime(0.0001,_ac.currentTime+dur); o.stop(_ac.currentTime+dur);
+  }catch(e){}
+}
+
+function renderArcade(){
+  const t = G(), best = SG().best;
+  const arrow = progress.lang==='ar'?'➡️':'⬅️';
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="homeBtn">${arrow}</button>
+        <div class="pill">🎮 ${t.gameName}</div>
+        <div class="pill">🪙 ${progress.coins}</div>
+      </div>
+      <div class="top-col">
+        <button class="btn pink small" id="shopBtn" style="margin-bottom:4px;">🛍️ ${t.shop}</button>
+        <button class="btn blue" id="multiBtn" style="margin-bottom:12px;">🌐 ${progress.lang==='ar'?'العب مع الأصدقاء أونلاين':'Play Online with Friends'}</button>
+        <div class="path-map">
+          ${range(1,10).map(n=>{
+            const unlocked = n===1 || (best[n-1]>0), st = best[n]||0;
+            return `<div class="path-row ${n%2===0?'rev':''}">
+              <div class="island w${(n-1)%4+1} ${unlocked?'':'locked'}" data-n="${n}">
+                <div class="inum">${n}</div>
+                <div class="ititle" style="font-size:26px;">${THEME_ICONS[(n-1)%5]}</div>
+                <div class="istars">${unlocked?'⭐'.repeat(st)+'☆'.repeat(3-st):''}</div>
+              </div>
+              ${n<10?'<div class="connector"></div>':''}
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+    ${bottomNav('games')}`;
+  $('#homeBtn').onclick = ()=>{ S.screen='home'; render(); };
+  $('#shopBtn').onclick = ()=>{ S.screen='shop'; render(); };
+  $('#multiBtn').onclick = ()=>{ S.screen='multiplayer'; render(); };
+  document.querySelectorAll('.island').forEach(node=>{
+    node.onclick = ()=>{
+      if(node.classList.contains('locked')){ toast(L().locked_lvl); return; }
+      S.sg = {level:parseInt(node.dataset.n,10), powers:{}};
+      S.screen='arcadePre'; render();
+    };
+  });
+  wireNav();
+}
+
+function renderArcadePre(){
+  const t = G(), n = S.sg.level, P = levelParams(n), inv = SG().inv;
+  const owned = POWERUPS.filter(p=>(inv[p.id]||0)>0);
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">${THEME_ICONS[P.theme]} ${t.level} ${n}</div>
+        <div class="pill">🪙 ${progress.coins}</div>
+      </div>
+      <div class="center-col">
+        <div class="quiz-card">
+          <div style="font-size:44px;">${THEME_ICONS[P.theme]}</div>
+          <div style="font-weight:800; font-size:20px; margin:6px 0;">${t.goal}: ${P.goal} ⭐</div>
+          <div style="font-size:14px; opacity:.9; margin-bottom:14px;">${t.howTo}</div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:8px;">${t.pick}</div>
+          ${owned.length ? `<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            ${owned.map(p=>`<div class="power-chip ${S.sg.powers[p.id]?'sel':''}" data-p="${p.id}"><span class="pe">${p.emoji}</span>${p.n[progress.lang]} ×${inv[p.id]}</div>`).join('')}
+          </div>` : `<div style="font-size:13px; opacity:.85;">${t.noPowers}</div>
+            <button class="btn ghost small" id="toShop" style="margin-top:8px;">🛍️ ${t.shop}</button>`}
+          <div style="margin-top:18px;"><button class="btn pink" id="startBtn">${t.start}</button></div>
+        </div>
+      </div>
+    </div>`;
+  $('#backBtn').onclick = ()=>{ S.screen='arcade'; render(); };
+  if($('#toShop')) $('#toShop').onclick = ()=>{ S.screen='shop'; render(); };
+  document.querySelectorAll('.power-chip').forEach(c=>{
+    c.onclick = ()=>{ const id=c.dataset.p; S.sg.powers[id] = !S.sg.powers[id]; c.classList.toggle('sel'); };
+  });
+  $('#startBtn').onclick = async ()=>{
+    Object.keys(S.sg.powers).forEach(id=>{ if(S.sg.powers[id]) SG().inv[id] = Math.max(0,(SG().inv[id]||0)-1); });
+    await saveProgress();
+    S.screen='arcadeGame'; render();
+  };
+}
+
+function renderArcadeGame(){
+  if(S.sgStop) S.sgStop();
+  const n = S.sg.level, t = G();
+  app.innerHTML = `
+    <div class="screen" style="padding:10px;">
+      <div class="topbar">
+        <button class="icon-btn" id="exitBtn">✕</button>
+        <div class="pill" id="hudGoal">⭐ 0/${levelParams(n).goal}</div>
+        <div class="pill hud-hearts" id="hudLives"></div>
+        <div class="pill" id="hudCoins">🪙 0</div>
+      </div>
+      <div id="gameWrap" style="flex:1; min-height:300px; position:relative; border-radius:22px; overflow:hidden; box-shadow:var(--shadow);">
+        <canvas id="gc" style="width:100%; height:100%; display:block; touch-action:none;"></canvas>
+      </div>
+    </div>`;
+  const wrap = $('#gameWrap'), cv = $('#gc');
+  const dpr = window.devicePixelRatio||1, w = wrap.clientWidth, h = wrap.clientHeight;
+  cv.width = w*dpr; cv.height = h*dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
+  const skin = (SKINS.find(s=>s.id===SG().skin)||SKINS[0]).emoji;
+  const g = createGame(w,h,n,S.sg.powers,skin);
+  let raf=0, last=performance.now(), done=false;
+
+  const move = e=>{ const r=cv.getBoundingClientRect(); g.tx = e.clientX - r.left; };
+  cv.addEventListener('pointerdown',move); cv.addEventListener('pointermove',move);
+  const kd = e=>{ if(e.key==='ArrowLeft') g.keys.l=true; if(e.key==='ArrowRight') g.keys.r=true; };
+  const ku = e=>{ if(e.key==='ArrowLeft') g.keys.l=false; if(e.key==='ArrowRight') g.keys.r=false; };
+  window.addEventListener('keydown',kd); window.addEventListener('keyup',ku);
+  const stop = ()=>{ done=true; cancelAnimationFrame(raf); window.removeEventListener('keydown',kd); window.removeEventListener('keyup',ku); S.sgStop=null; };
+  S.sgStop = stop;
+  $('#exitBtn').onclick = ()=>{ stop(); S.screen='arcade'; render(); };
+
+  const hud = ()=>{
+    $('#hudGoal').textContent = '⭐ '+Math.min(g.caught,g.P.goal)+'/'+g.P.goal;
+    $('#hudLives').textContent = '❤️'.repeat(Math.max(0,g.lives)) + (g.shield>0?' 🛡️'+g.shield:'');
+    $('#hudCoins').textContent = '🪙 '+g.coins;
+  };
+  const loop = now=>{
+    if(done) return;
+    const dt = Math.min(0.05,(now-last)/1000); last = now;
+    g.step(dt); g.draw(ctx); hud();
+    for(const ev of g.events.splice(0)){
+      if(ev==='catch') beep(880,.12); else if(ev==='hit') beep(160,.3,'sawtooth');
+      else if(ev==='win') { beep(660,.15); setTimeout(()=>beep(990,.25),160); }
+    }
+    if(g.state!=='play'){ done=true; stop(); setTimeout(()=>finishGame(g),650); return; }
+    raf = requestAnimationFrame(loop);
+  };
+  hud(); raf = requestAnimationFrame(loop);
+}
+
+function finishGame(g){
+  const sg = SG(), n = g.n, win = g.state==='win';
+  let stars=0, coins=g.coins, prize=null;
+  if(win){
+    stars = g.hits===0?3 : g.hits===1?2 : 1;
+    const prev = sg.best[n]||0; let bonus=0;
+    if(stars>prev){ bonus=(stars-prev)*10; sg.best[n]=stars; }
+    coins += 10 + 5*stars + bonus;
+    if(Math.random()<0.6){ prize={type:'coins', amount:randInt(10,40)}; coins += prize.amount; }
+    else { const pw = pick(POWERUPS); prize={type:'power', id:pw.id}; sg.inv[pw.id]=(sg.inv[pw.id]||0)+1; }
+  } else { coins = Math.floor(coins/2); }
+  progress.coins += coins; progress.gamesPlayed += 1;
+  saveProgress();
+  S.sgResult = {win, stars, coins, prize, n, opened:false};
+  S.screen='arcadeResult'; render();
+}
+
+function renderArcadeResult(){
+  const t = G(), r = S.sgResult;
+  let confetti='';
+  if(r.win){
+    const colors=['var(--pink)','var(--gold)','var(--mint)','var(--sky)'];
+    for(let i=0;i<24;i++) confetti += `<div class="confetti" style="left:${randInt(0,100)}%; background:${pick(colors)}; animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s; animation-delay:${(Math.random()*.6).toFixed(2)}s;"></div>`;
+  }
+  const prizeText = r.prize ? (r.prize.type==='coins' ? '🪙 +'+r.prize.amount : (POWERUPS.find(p=>p.id===r.prize.id).emoji+' '+POWERUPS.find(p=>p.id===r.prize.id).n[progress.lang])) : '';
+  app.innerHTML = `
+    <div class="screen" style="position:relative;">
+      ${confetti}
+      <div class="center-col">
+        <h1 class="title">${r.win?t.win:t.lose}</h1>
+        ${r.win?`<div class="reward-stat">${'⭐'.repeat(r.stars)}${'☆'.repeat(3-r.stars)}</div>`:''}
+        <div class="reward-stat">${t.gotCoins}: 🪙 ${r.coins - (r.prize&&r.prize.type==='coins'?r.prize.amount:0)}</div>
+        ${r.win?`<div id="chestArea" style="margin-top:6px;">
+          <button class="chest-btn" id="chestBtn">🎁</button>
+          <div style="font-weight:700;">${t.openChest}</div></div>`:''}
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:16px;">
+          ${r.win && r.n<10 ? `<button class="btn pink small" id="nextBtn">${t.next}</button>`:''}
+          <button class="btn mint small" id="againBtn">${t.again}</button>
+          <button class="btn ghost small" id="hubBtn">${t.hub}</button>
+        </div>
+      </div>
+    </div>`;
+  if(r.win){
+    $('#chestBtn').onclick = ()=>{
+      $('#chestArea').innerHTML = `<div class="chest">🎊</div><div class="reward-stat">${t.prize} ${prizeText}</div>`;
+      beep(740,.15); setTimeout(()=>beep(1100,.25),150);
+    };
+  }
+  if($('#nextBtn')) $('#nextBtn').onclick = ()=>{ S.sg = {level:r.n+1, powers:{}}; S.screen='arcadePre'; render(); };
+  $('#againBtn').onclick = ()=>{ S.sg = {level:r.n, powers:{}}; S.screen='arcadePre'; render(); };
+  $('#hubBtn').onclick = ()=>{ S.screen='arcade'; render(); };
+}
+
+function renderShop(){
+  const t = G(), sg = SG(), lang = progress.lang;
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">🛍️ ${t.shopTitle}</div>
+        <div class="pill">🪙 ${progress.coins}</div>
+      </div>
+      <div class="top-col">
+        <div style="font-weight:800; margin:4px 0;">${t.powerups}</div>
+        ${POWERUPS.map(p=>`<div class="milestone">
+          <div class="micon">${p.emoji}</div>
+          <div class="minfo">${p.n[lang]}<div style="font-weight:400; font-size:12px; opacity:.85;">${p.d[lang]} — ×${sg.inv[p.id]||0}</div></div>
+          <button class="btn small" data-buyp="${p.id}">🪙 ${p.cost}</button>
+        </div>`).join('')}
+        <div style="font-weight:800; margin:12px 0 4px;">${t.skins}</div>
+        ${SKINS.map(k=>{
+          const own = sg.skins.includes(k.id), on = sg.skin===k.id;
+          return `<div class="milestone">
+            <div class="micon">${k.emoji}</div>
+            <div class="minfo">${k.n[lang]}</div>
+            ${own ? `<button class="btn ${on?'mint':'ghost'} small" data-equip="${k.id}">${on?t.equipped:t.equip}</button>`
+                  : `<button class="btn small" data-buys="${k.id}">🪙 ${k.cost}</button>`}
+          </div>`;
+        }).join('')}
+        <div style="height:12px;"></div>
+      </div>
+    </div>`;
+  $('#backBtn').onclick = ()=>{ S.screen='arcade'; render(); };
+  document.querySelectorAll('[data-buyp]').forEach(b=> b.onclick = ()=>{
+    const p = POWERUPS.find(x=>x.id===b.dataset.buyp);
+    if(progress.coins < p.cost){ toast(t.notEnough); return; }
+    progress.coins -= p.cost; sg.inv[p.id] = (sg.inv[p.id]||0)+1; beep(900,.1); saveProgress(); renderShop();
+  });
+  document.querySelectorAll('[data-buys]').forEach(b=> b.onclick = ()=>{
+    const k = SKINS.find(x=>x.id===b.dataset.buys);
+    if(progress.coins < k.cost){ toast(t.notEnough); return; }
+    progress.coins -= k.cost; sg.skins.push(k.id); sg.skin = k.id; beep(900,.1); saveProgress(); renderShop();
+  });
+  document.querySelectorAll('[data-equip]').forEach(b=> b.onclick = ()=>{ sg.skin = b.dataset.equip; saveProgress(); renderShop(); });
+}
+
+/* ---------- Parent gate & dashboard ---------- */
+let gateAnswer=0, gateInput='';
+function renderParentGate(){
+  const t = L();
+  const a = randInt(3,9), b = randInt(2,8);
+  gateAnswer = a*b; gateInput='';
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="backBtn">${progress.lang==='ar'?'➡️':'⬅️'}</button>
+        <div class="pill">👨‍👩‍👧 ${t.parentArea}</div>
+        <div></div>
+      </div>
+      <div class="center-col">
+        <p style="font-weight:700;">${t.parentGate}</p>
+        <div class="gate-display">${a} × ${b} = ?</div>
+        <div class="gate-display" id="gateVal" style="margin-top:10px;">&nbsp;</div>
+        <div class="gate-pad">
+          ${[1,2,3,4,5,6,7,8,9,'←',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  $('#backBtn').onclick = ()=>{ S.screen='home'; render(); };
+  document.querySelectorAll('.gate-pad button').forEach(btn=>{
+    btn.onclick = ()=>{
+      const k = btn.dataset.k;
+      if(k==='←') gateInput = gateInput.slice(0,-1);
+      else if(k==='✓'){
+        if(parseInt(gateInput,10)===gateAnswer){ S.screen='parentDash'; render(); return; }
+        else { toast(t.wrongGate); setTimeout(renderParentGate,400); return; }
+      }
+      else if(gateInput.length<3) gateInput += k;
+      $('#gateVal').textContent = gateInput || '\u00A0';
+    };
+  });
+}
+
+function renderParentDash(){
+  const t = L();
+  const totalMin = Math.round(progress.totalMinutes + (Date.now()-sessionStart)/60000);
+  const hh = Math.floor(totalMin/60), mm = totalMin%60;
+  const avgStars = totalLevelsDone() ? (Object.values(progress.completed).reduce((a,b)=>a+b,0)/totalLevelsDone()).toFixed(1) : '0';
+  app.innerHTML = `
+    <div class="screen">
+      <div class="topbar">
+        <button class="icon-btn" id="exitBtn">✕</button>
+        <div class="pill">${t.dashboard}</div>
+        <div></div>
+      </div>
+      <div class="top-col">
+        <div class="level-badge">${currentLevelBadge()}</div>
+        <div style="font-weight:700; font-size:13px; margin-bottom:10px;">${t.currentLevel}</div>
+        <div class="parent-card">
+          <div class="stat-grid2">
+            <div class="stat-box"><div class="sv">⭐ ${progress.stars}</div><div class="sl">${t.totalStars}</div></div>
+            <div class="stat-box"><div class="sv">${totalLevelsDone()}/${totalLevelsAll()}</div><div class="sl">${t.levelsDone}</div></div>
+            <div class="stat-box"><div class="sv">${progress.gamesPlayed}</div><div class="sl">${t.gamesPlayed}</div></div>
+            <div class="stat-box"><div class="sv">${hh}:${String(mm).padStart(2,'0')}</div><div class="sl">${t.totalTime}</div></div>
+          </div>
+          <button class="btn ghost small" id="detailBtn" style="margin-top:12px; width:100%;">${t.detailedReport}</button>
+          <div id="detailPanel" style="display:none; margin-top:10px;">
+            <div class="stat-row"><span>${t.avgStars}</span><span>${avgStars} ⭐</span></div>
+            ${WORLDS.map(w=>{
+              const done = worldProgressCount(w), total = w.levels.length;
+              return `<div style="margin-bottom:8px;">
+                <div class="stat-row" style="margin-bottom:3px;"><span>${w.emoji} ${worldTitle(w)}</span><span>${done}/${total}</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${(done/total*100)||0}%; background:var(--gold);"></div></div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+        <div class="parent-card">
+          <label style="font-weight:700; font-size:14px;">${t.childName}</label>
+          <input type="text" id="nameInput" value="${progress.childName}" style="margin-top:6px;">
+          <div class="toggle-row"><span>${t.sound}</span><div class="switch ${progress.soundOn?'on':''}" id="soundToggle"></div></div>
+          <button class="btn mint small" id="saveBtn" style="margin-top:10px; width:100%;">${t.save}</button>
+        </div>
+        <div class="parent-card">
+          <div class="toggle-row"><span>☁️ ${C().cloud}</span><div class="switch ${progress.cloudOn?'on':''}" id="cloudToggle"></div></div>
+          <label style="font-weight:700; font-size:13px;">${C().serverUrl}</label>
+          <input type="text" id="serverInput" dir="ltr" value="${progress.serverUrl}" placeholder="https://your-server.com" style="margin:4px 0 8px;">
+          <label style="font-weight:700; font-size:13px;">${C().familyKey}</label>
+          <input type="text" id="keyInput" dir="ltr" value="${progress.familyKey}" style="margin-top:4px;">
+          <div style="font-size:12px; opacity:.85; margin-top:8px;" id="syncStatus">${Sync.statusText()}</div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn mint small" id="syncBtn" style="flex:1;">${C().syncNow}</button>
+            <button class="btn ghost small" id="contentBtn" style="flex:1;">${C().checkContent}</button>
+          </div>
+        </div>
+        <button class="btn ghost small" id="resetBtn" style="margin-bottom:14px;">${t.resetProgress}</button>
+      </div>
+    </div>`;
+  $('#exitBtn').onclick = ()=>{ S.screen='home'; render(); };
+  $('#detailBtn').onclick = ()=>{ const p=$('#detailPanel'); p.style.display = p.style.display==='none'?'block':'none'; };
+  const saveCloudInputs = ()=>{ progress.serverUrl=$('#serverInput').value.trim(); progress.familyKey=$('#keyInput').value.trim(); };
+  $('#cloudToggle').onclick = async (e)=>{
+    e.target.classList.toggle('on'); progress.cloudOn = e.target.classList.contains('on');
+    saveCloudInputs(); if(progress.cloudOn){ Sync.ensureKey(); $('#keyInput').value = progress.familyKey; }
+    await saveProgress(); $('#syncStatus').textContent = Sync.statusText();
+  };
+  $('#syncBtn').onclick = async ()=>{
+    saveCloudInputs();
+    if(!progress.serverUrl){ toast(C().needUrl); return; }
+    Sync.ensureKey(); progress.cloudOn = true;
+    await saveProgress(); $('#syncStatus').textContent = C().syncing;
+    await Sync.sync(); renderParentDash();
+  };
+  $('#contentBtn').onclick = async ()=>{
+    saveCloudInputs();
+    if(!progress.serverUrl){ toast(C().needUrl); return; }
+    await saveProgress();
+    try{
+      const r = await Content.fetchAndApply();
+      toast(r==='updated'?C().contentUpdated : r==='same'?C().contentSame : C().contentErr);
+    }catch(e){ toast(C().contentErr); }
+  };
+  $('#soundToggle').onclick = (e)=>{ e.target.classList.toggle('on'); };
+  $('#saveBtn').onclick = ()=>{
+    progress.childName = $('#nameInput').value.trim() || progress.childName;
+    progress.soundOn = $('#soundToggle').classList.contains('on');
+    saveProgress();
+    toast(t.save+' ✓');
+  };
+  $('#resetBtn').onclick = ()=>{
+    if(confirm(t.resetConfirm)){
+      progress = Object.assign(defaultProgress(), {lang:progress.lang});
+      saveProgress();
+      render();
+    }
+  };
+}
+
+
+/* ================= ASINAT TACTICAL TEAM ARENA ================= */
+let onlineRoom=null, onlineToken=null, onlinePid=null, onlinePoll=null, onlineBusy=false;
+let asinatKit='scout';
+async function mpRequest(path, body){
+  const r=await fetch('/api/rooms'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||'تعذر الاتصال'); return j;
+}
+function stopOnlinePoll(){ if(onlinePoll){clearInterval(onlinePoll);onlinePoll=null;} }
+async function renderMultiplayer(){
+  stopOnlinePoll(); onlineRoom=null; onlineToken=null;
+  const ar=progress.lang==='ar';
+  const kits=[
+    {id:'scout',icon:'🪖',name:ar?'كشاف':'Scout',desc:ar?'خوذة ومنظار وجهاز اتصال':'Helmet, binoculars and radio'},
+    {id:'medic',icon:'🩺',name:ar?'مسعف':'Medic',desc:ar?'حقيبة إسعاف وسترة واقية':'First-aid pack and vest'},
+    {id:'engineer',icon:'🧰',name:ar?'مهندس ميدان':'Field engineer',desc:ar?'عدة صيانة ودرع حماية':'Repair kit and protective shield'},
+    {id:'ranger',icon:'🎯',name:ar?'رامي ليزر':'Laser ranger',desc:ar?'قاذف ليزر خيالي غير واقعي':'Fantasy non-realistic laser tagger'}
+  ];
+  app.innerHTML=`<div class="screen" style="background:linear-gradient(160deg,#172b25,#344b37 55%,#182b27);color:#f4f2df"><div class="topbar"><button class="icon-btn" id="mpBack">${ar?'➡️':'⬅️'}</button><div class="pill">🛡️ ASINAT MISSION</div><div class="pill">👥 2–8</div></div>
+  <div class="top-col"><div class="parent-card" style="text-align:center;background:linear-gradient(145deg,#536b43,#283e32);border:1px solid #9eaf79;color:#fff"><div style="font-size:54px">🏕️🪖🚁</div><h2>${ar?'مهمة أسينات العسكرية':'ASINAT Tactical Mission'}</h2><p>${ar?'كوّني فريقك، اختاري معداتك، وتعاوني مع الأصدقاء في مهمات تدريبية داخل ساحة افتراضية.':'Build your squad, choose your gear and complete friendly training missions.'}</p>
+  <button class="btn pink" id="mp3D" style="margin:10px 0;background:#d1b35b;color:#1d2a20;width:100%">🌐 ${ar?'دخول الساحة ثلاثية الأبعاد الجديدة':'Enter the new 3D battlefield'}</button>
+  <input id="mpName" maxlength="18" placeholder="${ar?'اسم اللاعب المستعار':'Player nickname'}" value="${(progress.childName||'أسينات').replace(/[&<>"']/g,'')}" style="width:100%;padding:14px;border-radius:14px;border:0;margin:8px 0;text-align:center;font-size:18px">
+  <h3 style="margin:12px 0 8px">${ar?'اختاري تجهيزاتك':'Choose your loadout'}</h3><div id="kitGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${kits.map(k=>`<button class="kit-choice" data-kit="${k.id}" style="padding:12px 6px;border-radius:14px;border:2px solid ${asinatKit===k.id?'#f5d76e':'#829477'};background:${asinatKit===k.id?'#697b45':'#304b3b'};color:white"><div style="font-size:30px">${k.icon}</div><b>${k.name}</b><div style="font-size:11px;margin-top:4px">${k.desc}</div></button>`).join('')}</div>
+  <button class="btn pink" id="mpCreate" style="margin-top:14px;background:#b58b36;color:#1e2c22">🏁 ${ar?'إنشاء مهمة جماعية':'Create mission'}</button><div style="margin:12px">${ar?'— أو أدخلي رمز مهمة صديقك —':'— or enter a friend mission code —'}</div>
+  <input id="mpCode" maxlength="6" placeholder="ABC123" style="width:100%;padding:14px;border-radius:14px;border:0;text-align:center;text-transform:uppercase;font-size:22px;letter-spacing:5px">
+  <button class="btn blue" id="mpJoin" style="margin-top:10px;background:#526d86">🤝 ${ar?'الانضمام إلى الفريق':'Join squad'}</button><p style="font-size:12px;opacity:.9;margin-top:14px">${ar?'اللعب عبر الإنترنت يحتاج إلى خادم منشور. استخدمي أسماء مستعارة ولا تشاركي معلومات شخصية.':'Online play requires a hosted server. Use nicknames and never share personal information.'}</p></div></div></div>`;
+  $('#mpBack').onclick=()=>{S.screen='arcade';render();};
+  $('#mp3D').onclick=()=>{location.href='/battle3d';};
+  document.querySelectorAll('.kit-choice').forEach(b=>b.onclick=()=>{asinatKit=b.dataset.kit;renderMultiplayer();});
+  async function enter(kind){if(onlineBusy)return;onlineBusy=true;try{const name=$('#mpName').value.trim()|| (ar?'جندي':'Ranger');const data=kind==='create'?await mpRequest('/create',{name,kit:asinatKit}):await mpRequest('/join',{name,kit:asinatKit,code:$('#mpCode').value.trim().toUpperCase()});onlineRoom=data.code;onlineToken=data.token;onlinePid=data.pid||null;drawOnlineArena(data);}catch(e){toast(e.message);}finally{onlineBusy=false;}}
+  $('#mpCreate').onclick=()=>enter('create'); $('#mpJoin').onclick=()=>enter('join');
+}
+let arenaState={players:[],x:450,y:260,keys:{},raf:0,moveTimer:0};
+function drawOnlineArena(data){
+ const ar=progress.lang==='ar';arenaState={players:[],x:450,y:260,keys:{},raf:0,moveTimer:0};
+ app.innerHTML=`<div class="screen" style="background:#182a23;color:#f7f4df"><div class="topbar"><button class="icon-btn" id="mpExit">✖️</button><div class="pill">🛡️ ${ar?'مهمة':'MISSION'} ${data.code}</div><button class="icon-btn" id="mpCopy">📋 ${data.code}</button></div><div class="parent-card" style="background:linear-gradient(145deg,#536b43,#283e32);color:white;border:1px solid #9eaf79;padding:10px"><div style="display:flex;justify-content:space-between"><b>🪖 ${ar?'ساحة العمليات':'FIELD ARENA'}</b><span id="mpScore">🏅 0</span></div><canvas id="battlefield" width="900" height="520" style="width:100%;display:block;border-radius:16px;border:2px solid #a9b77a;background:#526b43;touch-action:none;margin-top:8px"></canvas><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><div id="mpPlayers" style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px"></div><div style="display:flex;gap:6px"><button id="mpFlag" class="btn pink" style="background:#8eaa65;color:#17251c">🚩 ${ar?'تأمين العلم':'Secure flag'}</button><button id="mpTag" class="btn pink" style="background:#c9a64b;color:#1e2c22">🔦 ${ar?'وسم ليزري':'Laser tag'}</button></div></div><div style="display:flex;justify-content:center;gap:10px;margin:12px auto 2px"><button class="move" data-dir="up">⬆️</button></div><div style="display:flex;justify-content:center;gap:10px"><button class="move" data-dir="left">⬅️</button><button class="move" data-dir="down">⬇️</button><button class="move" data-dir="right">➡️</button></div><p style="font-size:12px;text-align:center">${ar?'تحركي بالأسهم أو W A S D، واقتربي من اللاعبين لاستخدام وسم الليزر الخيالي.':'Move with arrows or W A S D. Get close to players to use the fantasy laser tagger.'}</p></div></div>`;
+ const canvas=$('#battlefield'),ctx=canvas.getContext('2d');
+ $('#mpExit').onclick=async()=>{stopOnlinePoll();cancelAnimationFrame(arenaState.raf);clearInterval(arenaState.moveTimer);try{await mpRequest('/leave',{code:onlineRoom,token:onlineToken});}catch{}onlineRoom=null;renderMultiplayer();};
+ $('#mpCopy').onclick=()=>{navigator.clipboard?.writeText(data.code);toast(ar?'تم نسخ الرمز':'Code copied');};
+ document.querySelectorAll('.move').forEach(b=>{const d=b.dataset.dir;b.onpointerdown=e=>{e.preventDefault();arenaState.keys[d]=true;};['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();arenaState.keys[d]=false;}));});
+ const keyMap={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};
+ const kd=e=>{if(keyMap[e.key.toLowerCase()]){arenaState.keys[keyMap[e.key.toLowerCase()]]=true;e.preventDefault();}},ku=e=>{if(keyMap[e.key.toLowerCase()])arenaState.keys[keyMap[e.key.toLowerCase()]]=false;};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+ $('#mpFlag').onclick=async()=>{try{await mpRequest('/collect',{code:onlineRoom,token:onlineToken});toast(ar?'تم تأمين العلم! +1':'Flag secured! +1');refreshOnline();}catch(e){toast(e.message);}};
+ $('#mpTag').onclick=async()=>{let target=null,dist=145;for(const q of arenaState.players){if(q.pid===onlinePid)continue;const d=Math.hypot(q.x-arenaState.x,q.y-arenaState.y);if(d<dist){dist=d;target=q;}}if(!target){toast(ar?'اقتربي من لاعب آخر أولاً':'Move closer to another player');return;}try{await mpRequest('/tag',{code:onlineRoom,token:onlineToken,target:target.pid});toast(ar?'أحسنتِ! +2 شارة':'Great! +2 badges');refreshOnline();}catch(e){toast(e.message);}};
+ function draw(){if(!onlineRoom)return;const k=arenaState.keys,dx=(k.right?1:0)-(k.left?1:0),dy=(k.down?1:0)-(k.up?1:0);if(dx||dy){const n=Math.hypot(dx,dy);arenaState.x=Math.max(25,Math.min(875,arenaState.x+dx/n*3.4));arenaState.y=Math.max(25,Math.min(495,arenaState.y+dy/n*3.4));}
+ ctx.fillStyle='#60794a';ctx.fillRect(0,0,900,520);ctx.strokeStyle='rgba(255,255,210,.12)';for(let x=0;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,520);ctx.stroke();}for(let y=0;y<520;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}ctx.fillStyle='#b5a477';ctx.fillRect(0,238,900,44);ctx.fillRect(425,0,48,520);ctx.fillStyle='#3e553b';[[90,75,130,80],[675,75,135,85],[95,365,130,80],[675,360,130,85],[355,175,75,60],[500,300,75,60]].forEach(a=>{ctx.fillRect(...a);ctx.strokeStyle='#c1c58a';ctx.strokeRect(...a);});ctx.font='28px sans-serif';[[245,155],[610,160],[270,410],[610,400],[790,265]].forEach(([x,y])=>ctx.fillText('⭐',x,y));ctx.font='bold 17px sans-serif';ctx.fillStyle='#fff4be';ctx.fillText('🚩 CONTROL POINT',375,260);
+ for(const q of arenaState.players){const me=q.pid===onlinePid,x=me?arenaState.x:q.x,y=me?arenaState.y:q.y;ctx.beginPath();ctx.fillStyle=me?'#f3d66c':'#8fd2e8';ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.font='22px sans-serif';ctx.fillText('🪖',x-12,y+8);ctx.font='bold 13px sans-serif';ctx.fillStyle='white';ctx.fillText((q.name||'Player').slice(0,12),x-25,y-24);}arenaState.raf=requestAnimationFrame(draw);}
+ arenaState.moveTimer=setInterval(()=>{if(onlineRoom)mpRequest('/move',{code:onlineRoom,token:onlineToken,x:arenaState.x,y:arenaState.y}).catch(()=>{});},180);arenaState.raf=requestAnimationFrame(draw);refreshOnline();onlinePoll=setInterval(refreshOnline,650);
+}
+async function refreshOnline(){if(!onlineRoom||!onlineToken)return;try{const d=await mpRequest('/state?code='+encodeURIComponent(onlineRoom)+'&token='+encodeURIComponent(onlineToken));arenaState.players=d.players||[];const el=$('#mpPlayers');if(!el)return;el.innerHTML=d.players.map(x=>`<span style="background:#354b37;padding:6px 8px;border-radius:9px">🪖 ${x.name} · 🏅 ${x.score}</span>`).join('');$('#mpScore').textContent='🏅 '+(d.me?.score||0)+' · 👥 '+d.players.length;}catch(e){toast(e.message);stopOnlinePoll();}}
+
+
+/* ---------- Init ---------- */
+(async function init(){
+  await loadProgress();
+  await Content.loadCached();
+  S.screen='home';
+  render();
+  const refresh = ()=>{ if(S.screen==='home'||S.screen==='map') render(); };
+  const goOnline = ()=>{
+    if(!progress.cloudOn) return;
+    Sync.sync().then(refresh);
+    Content.fetchAndApply().then(refresh).catch(()=>{});
+  };
+  goOnline();
+  window.addEventListener('online', goOnline);
+  if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = ()=>{};
+})();
+</script>
+</body>
+</html>

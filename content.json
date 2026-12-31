@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "worlds": [
+    {
+      "id": "en-words-2",
+      "title": { "ar": "كوكب English 2", "en": "Planet English 2" },
+      "emoji": "🚀",
+      "cls": "w2",
+      "levels": [
+        { "id": "en2-1", "kind": "match", "langCode": "en",
+          "letters": [
+            { "ch": "A", "name": "A", "word": "Ant", "emoji": "🐜" },
+            { "ch": "B", "name": "B", "word": "Bee", "emoji": "🐝" },
+            { "ch": "C", "name": "C", "word": "Cow", "emoji": "🐮" },
+            { "ch": "D", "name": "D", "word": "Duck", "emoji": "🦆" }
+          ] },
+        { "id": "en2-2", "kind": "match", "langCode": "en",
+          "letters": [
+            { "ch": "E", "name": "E", "word": "Elephant", "emoji": "🐘" },
+            { "ch": "F", "name": "F", "word": "Frog", "emoji": "🐸" },
+            { "ch": "G", "name": "G", "word": "Giraffe", "emoji": "🦒" },
+            { "ch": "H", "name": "H", "word": "Horse", "emoji": "🐴" }
+          ] },
+        { "id": "en2-3", "kind": "math", "op": "mix", "max": 10, "count": 6 }
+      ]
+    }
+  ],
+  "audio": {}
+}

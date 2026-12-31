@@ -1,0 +1,19 @@
+بناء تطبيق Android مجاناً — ASINAT ULTIMATE 10
+
+يوجد مشروع Android Studio أصلي بغلاف WebView آمن (HTTPS فقط) يفتح خادم اللعبة المنشور.
+
+طريقة البناء على Windows:
+1) ثبّت Android Studio مجاناً.
+2) افتح مجلد android داخل المشروع.
+3) استخدم JDK 17، واسمح بتنزيل Android SDK Platform 35.
+4) نفّذ Gradle Sync.
+5) اختر Build > Build Bundle(s) / APK(s) > Build APK(s).
+6) ملف APK يظهر في android/app/build/outputs/apk/debug/app-debug.apk.
+7) افتح التطبيق وأدخل رابط الخادم المجاني الذي يبدأ بـ https:// ثم اضغط دخول اللعبة.
+
+بديل بناء تلقائي مجاني عبر GitHub Actions:
+- ارفع المشروع إلى GitHub.
+- افتح تبويب Actions وشغّل Build ASINAT Android APK.
+- بعد نجاح المهمة افتح Artifacts وحمّل ASINAT-ULTIMATE-debug-APK.
+
+هذه الحزمة لا تحتوي APK جاهزاً؛ بناء APK يحتاج Android SDK/Gradle على جهازك أو تشغيل GitHub Actions. لا تستخدم رابط localhost داخل التطبيق؛ أدخل رابط HTTPS العام.
